@@ -8,7 +8,7 @@ const Header = ({ logo, menuItems }) => {
 
   return (
     <header className="bg-gray-900 text-white sticky top-0 w-full z-50">
-      <div className=" px-6 py-4 flex justify-between items-center w-full">
+      <div className=" md:px-6 px-3 py-4 flex justify-between items-center w-full">
         <h1 className="text-2xl font-bold flex items-center">
           <span className="text-blue-400">{logo}</span>
         </h1>

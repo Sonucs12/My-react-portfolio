@@ -16,7 +16,7 @@ function AboutMe({ heading }) {
   return (
     <section
       id="about"
-      className="px-8 py-4 transition-all duration-500 bg-gray-200 dark:bg-black"
+      className="md:px-8 px-3 py-4 transition-all duration-500 bg-gray-200 dark:bg-black"
     >
       <SeactionHeader heading={heading} />
 
