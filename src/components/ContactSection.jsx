@@ -8,7 +8,7 @@ function ContactSection({ heading }) {
   return (
     <section
       id="contact"
-      className="rounded-t-[50px] py-8 md:pr-8 transition-all duration-500 bg-purple-600 dark:bg-black"
+      className="rounded-t-[50px] py-8 md:pb-0 md:pr-8 transition-all duration-500 bg-purple-600 dark:bg-black"
     >
       <div className="md:pl-8 pl-3">
         <SectionHeader heading={heading} className="text-white" />
