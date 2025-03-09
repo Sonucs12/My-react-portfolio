@@ -1,0 +1,103 @@
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import Header from "./components/Navbar.jsx";
+import HeroSection from "./components/HeroSection.jsx";
+import Projects from "./components/ProjectsSection.jsx";
+import SkillSection from "./components/SkillsSection.jsx";
+import ContactSection from "./components/ContactSection.jsx";
+import AboutMe from "./components/AboutSection.jsx";
+
+import AboutPage from "./pages/AboutPage.jsx";
+import ExperiencePage from "./pages/ExperiencePage.jsx";
+import InternshipPage from "./pages/InternshipPage.jsx";
+import EducationPage from "./pages/EducationPage.jsx";
+import ScrollToTop from "./components/ScrollToTop.jsx";
+
+const heading = {
+  about: {
+    title: "About",
+    subtitle: "Know more about me",
+  },
+  projects: {
+    title: "Projects",
+    subtitle: "What I have done so far",
+  },
+  contact: {
+    title: "Contact Us",
+    subtitle: "What I have done so far",
+    subTitleColor: "text-white/80",
+    barColor: "bg-white dark:bg-purple-600",
+  },
+  skill: {
+    title: "My Skills",
+    subtitle: "What I have learned so far",
+  },
+};
+
+const menuItems = [
+  { label: "Home", to: "home" },
+  { label: "About", to: "about" },
+  { label: "Projects", to: "projects" },
+  { label: "Contact", to: "contact" },
+];
+
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: (
+      <>
+        {" "}
+        <Header logo="MyPortfolio" menuItems={menuItems} />
+        <HeroSection />
+        <AboutMe heading={heading.about} />
+        <SkillSection heading={heading.skill} />
+        <Projects heading={heading.projects} />
+        <ContactSection heading={heading.contact} />
+      </>
+    ),
+  },
+  {
+    path: "/about",
+    element: (
+      <>
+        <ScrollToTop />
+        <AboutPage />
+      </>
+    ),
+  },
+  {
+    path: "/experience",
+    element: (
+      <>
+        <ScrollToTop />
+        <ExperiencePage />{" "}
+      </>
+    ),
+  },
+  {
+    path: "/internship",
+    element: (
+      <>
+        <ScrollToTop /> <InternshipPage />{" "}
+      </>
+    ),
+  },
+  {
+    path: "/education",
+    element: (
+      <>
+        <ScrollToTop />
+        <EducationPage />{" "}
+      </>
+    ),
+  },
+]);
+
+function App() {
+  return (
+    <main className="transition-all duration-500 bg-gray-200 dark:bg-black">
+      <RouterProvider router={router} />
+    </main>
+  );
+}
+
+export default App;

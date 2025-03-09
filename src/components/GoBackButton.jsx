@@ -1,0 +1,21 @@
+import { useNavigate } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa";
+
+function GoBackButton() {
+  const navigate = useNavigate();
+
+  const handleBack = () => {
+    navigate(-1);
+  };
+  return (
+    <button
+      onClick={handleBack}
+      className="flex items-center gap-2 text-gray-700 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition-all duration-300 cursor-pointer"
+    >
+      <FaArrowLeft className="text-lg" />
+      <span className="text-lg font-medium">Back</span>
+    </button>
+  );
+}
+
+export default GoBackButton;
