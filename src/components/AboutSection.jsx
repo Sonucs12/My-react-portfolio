@@ -20,8 +20,8 @@ function AboutMe({ heading }) {
     >
       <SeactionHeader heading={heading} />
 
-      <div className="w-full overflow-x-auto overflow-y-hidden pb-10 px-3 md:px-0">
-        <div className="flex gap-10 md:h-screen h-[70vh]">
+      <div className="w-full overflow-x-auto overflow-y-hidden pb-10 px-4 md:px-0">
+        <div className="flex gap-10 md:h-screen h-[50vh]">
           <div className="flex flex-col min-w-[16rem]">
             {" "}
             <MotionWrapper delay={0}>
