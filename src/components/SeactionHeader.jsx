@@ -5,7 +5,7 @@ function SectionHeader({ heading, className = "" }) {
         {heading.title}
       </h1>
       <span className={`block md:w-18 w-14 md:h-2 h-1.5 rounded-2xl bg-purple-600 z-20 ${heading.barColor}`}></span>
-      <p className={`text-gray-500 dark:text-gray-400 text-sm mt-1 ${heading.subTitleColor}`}>{heading.subtitle}</p>
+      <p className={`text-gray-500 dark:text-gray-400 md:text-sm text-xs mt-1 ${heading.subTitleColor}`}>{heading.subtitle}</p>
     </div>
   );
 }
