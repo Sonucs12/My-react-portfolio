@@ -211,10 +211,10 @@ function Projects({ heading }) {
             {filteredProjects.slice(0, visibleCount).map((project, index) => (
               <motion.div
                 key={project.projectName}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, y: 30, scale: 0.95 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: false, amount: 0.2 }}
-                transition={{ duration: 1, delay: 0.1 }}
+                transition={{ duration: 1, delay: 0.1,transition: "easeOut" }}
                 className="px-2"
               >
                 <ProjectContainer project={project} />

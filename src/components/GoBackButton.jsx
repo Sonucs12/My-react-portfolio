@@ -12,8 +12,8 @@ function GoBackButton() {
       onClick={handleBack}
       className="flex items-center gap-2 text-gray-700 dark:text-gray-300 hover:text-blue-500 dark:hover:text-blue-400 transition-all duration-300 cursor-pointer"
     >
-      <FaArrowLeft className="text-lg" />
-      <span className="text-lg font-medium">Back</span>
+      <FaArrowLeft className="md:text-md text-xs" />
+      <span className="md:text-md text-xs font-medium">Back</span>
     </button>
   );
 }

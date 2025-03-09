@@ -22,7 +22,7 @@ function AboutMe({ heading }) {
 </div>
 <MotionWrapper>
       <div className="overflow-x-auto overflow-y-hidden pb-10 px-8">
-        <div className="flex gap-10 md:h-screen h-[65vh]">
+        <div className="flex gap-8 md:h-[85vh] h-[55vh]">
           <div className="flex flex-col min-w-[16rem]">
             {" "}
           

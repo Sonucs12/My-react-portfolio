@@ -36,7 +36,7 @@ function HeroSection() {
             </span>
           </h1>
 
-          <p className="max-w-xl md:text-md text-sm text-gray-600 dark:text-gray-300">
+          <p className="max-w-xl md:text-lg text-sm text-gray-600 dark:text-gray-300">
             Frontend Developer specializing in building modern web experiences
             with React, JavaScript, and Tailwind CSS
           </p>
@@ -48,7 +48,7 @@ function HeroSection() {
               to="projects"
               smooth={true}
               duration={500}
-              className="rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 px-6 py-3 font-semibold text-white transition-transform hover:scale-105 hover:shadow-lg dark:from-blue-600 dark:to-purple-600 cursor-pointer"
+              className="flex aling-center justify-center rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 px-6 md:py-3 py-2 font-semibold text-white transition-transform hover:scale-105 hover:shadow-lg dark:from-blue-600 dark:to-purple-600 cursor-pointer"
             >
               View Projects
             </Link>
@@ -56,7 +56,7 @@ function HeroSection() {
               to="contact"
               smooth={true}
               duration={500}
-              className="rounded-lg border-2 border-blue-500 px-6 py-3 font-semibold text-blue-500 transition-all duration-300 hover:bg-blue-500 hover:text-white dark:border-blue-400 dark:text-blue-300 dark:hover:bg-blue-400 cursor-pointer"
+              className="flex aling-center justify-center rounded-lg border-2 border-blue-500 px-6 md:py-3 py-2 font-semibold text-blue-500 transition-all duration-300 hover:bg-blue-500 hover:text-white dark:border-blue-400 dark:text-blue-300 dark:hover:bg-blue-400 cursor-pointer"
             >
               Contact Me
             </Link>
