@@ -173,7 +173,7 @@ function Projects({ heading }) {
   return (
     <section
       id="projects"
-      className="md:px-8 px:3 py-4 pb-10 transition-all duration-500 bg-gray-200 dark:bg-black"
+      className="md:px-8 px-3 py-4 pb-10 transition-all duration-500 bg-gray-200 dark:bg-black"
     >
       <SectionHeader heading={heading} />
 
