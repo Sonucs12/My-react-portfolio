@@ -186,7 +186,7 @@ function Projects({ heading }) {
                 selectedCategory === category
                   ? "bg-indigo-700 text-white shadow-md"
                   : "bg-gray-300 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-600"
-              } transition-all duration-300 px-2 md:px-3 py-1 md:py-1.5 rounded-lg md:rounded-lg text-xs md:text-sm`}
+              } transition-all duration-300 px-2 md:px-3 py-1 md:py-1.5 rounded-lg md:rounded-lg text-sm`}
               onClick={() => {
                 setSelectedCategory(category);
                 setVisibleCount(3);
