@@ -16,11 +16,11 @@ function AboutMe({ heading }) {
   return (
     <section
       id="about"
-      className="md:px-8 px-3 py-4 transition-all duration-500 bg-gray-200 dark:bg-black"
-    >
+      className=" py-4 transition-all duration-500 bg-gray-200 dark:bg-black"
+    ><div className="md:px-8 px-3">
       <SeactionHeader heading={heading} />
-
-      <div className="w-full overflow-x-auto overflow-y-hidden pb-10 mx-4 md:px-0">
+</div>
+      <div className="overflow-x-auto overflow-y-hidden pb-10 px-12">
         <div className="flex gap-10 md:h-screen h-[65vh]">
           <div className="flex flex-col min-w-[16rem]">
             {" "}
