@@ -81,7 +81,7 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="w-[70%] text-white">
+    <div className="w-[100%] text-white">
       <form id="contact-form" onSubmit={handleSubmit} className="flex flex-col gap-6">
         <input type="hidden" name="access_key" value="47b48d01-6c62-4c81-ad9d-4b89f236fb6b" />
 
