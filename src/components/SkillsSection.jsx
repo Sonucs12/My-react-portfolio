@@ -16,50 +16,114 @@ import { PiMicrosoftWordLogoFill } from "react-icons/pi";
 import { VscVscode } from "react-icons/vsc";
 import SkillCircle from "./SkillBar";
 
-// Skill Categories
+s
 const skillCategories = [
   {
     title: "Basic Languages",
     skills: [
-      { name: "HTML", icon: <FaHtml5 className="text-orange-500" />, percentage: 80, color: "#f16529" },
-      { name: "CSS", icon: <FaCss3Alt className="text-blue-500" />, percentage: 60, color: "#2965f1" },
-      { name: "JavaScript", icon: <FaJs className="text-yellow-500" />, percentage: 60, color: "#f7df1e" },
+      {
+        name: "HTML",
+        icon: <FaHtml5 className="text-orange-500" />,
+        percentage: 80,
+        color: "#f16529",
+      },
+      {
+        name: "CSS",
+        icon: <FaCss3Alt className="text-blue-500" />,
+        percentage: 60,
+        color: "#2965f1",
+      },
+      {
+        name: "JavaScript",
+        icon: <FaJs className="text-yellow-500" />,
+        percentage: 60,
+        color: "#f7df1e",
+      },
     ],
   },
   {
     title: "Frontend Frameworks",
     skills: [
-      { name: "React", icon: <FaReact className="text-blue-400" />, percentage: 40, color: "#61dafb" },
-      { name: "Bootstrap", icon: <FaBootstrap className="text-purple-500" />, percentage: 70, color: "#7952B3" },
-      { name: "Tailwind CSS", icon: <SiTailwindcss className="text-cyan-500" />, percentage: 50, color: "#06B6D4" },
+      {
+        name: "React",
+        icon: <FaReact className="text-blue-400" />,
+        percentage: 40,
+        color: "#61dafb",
+      },
+      {
+        name: "Bootstrap",
+        icon: <FaBootstrap className="text-purple-500" />,
+        percentage: 70,
+        color: "#7952B3",
+      },
+      {
+        name: "Tailwind CSS",
+        icon: <SiTailwindcss className="text-cyan-500" />,
+        percentage: 50,
+        color: "#06B6D4",
+      },
     ],
   },
   {
     title: "Backend",
     skills: [
-      { name: "Node.js", icon: <FaNodeJs className="text-green-500" />, percentage: 0, color: "#68a063" },
-      { name: "Firebase", icon: <SiFirebase className="text-yellow-500" />, percentage: 30, color: "#FFCA28" },
+      {
+        name: "Node.js",
+        icon: <FaNodeJs className="text-green-500" />,
+        percentage: 0,
+        color: "#68a063",
+      },
+      {
+        name: "Firebase",
+        icon: <SiFirebase className="text-yellow-500" />,
+        percentage: 30,
+        color: "#FFCA28",
+      },
     ],
   },
   {
     title: "Other Tools",
     skills: [
-      { name: "Git", icon: <FaGitAlt className="text-red-500" />, percentage: 10, color: "#f34f29" },
-      { name: "GitHub", icon: <FaGithub className="text-gray-800 dark:text-white" />, percentage: 75, color: "gray" },
-      { name: "VS Code", icon: <VscVscode className="text-blue-500" />, percentage: 90, color: "#007ACC" },
-      { name: "MS Word", icon: <PiMicrosoftWordLogoFill className="text-blue-600" />, percentage: 85, color: "#2B579A" },
+      {
+        name: "Git",
+        icon: <FaGitAlt className="text-red-500" />,
+        percentage: 10,
+        color: "#f34f29",
+      },
+      {
+        name: "GitHub",
+        icon: <FaGithub className="text-gray-800 dark:text-white" />,
+        percentage: 75,
+        color: "gray",
+      },
+      {
+        name: "VS Code",
+        icon: <VscVscode className="text-blue-500" />,
+        percentage: 90,
+        color: "#007ACC",
+      },
+      {
+        name: "MS Word",
+        icon: <PiMicrosoftWordLogoFill className="text-blue-600" />,
+        percentage: 85,
+        color: "#2B579A",
+      },
     ],
   },
 ];
 
 function SkillSection({ heading }) {
-  const [selectedCategory, setSelectedCategory] = useState(skillCategories[0].title);
+  const [selectedCategory, setSelectedCategory] = useState(
+    skillCategories[0].title
+  );
 
   return (
-    <section id="skill" className="md:px-8 px-3 py-4 transition-all duration-500 bg-blue-200 dark:bg-black">
+    <section
+      id="skill"
+      className="md:px-8 px-3 py-4 transition-all duration-500 bg-blue-200 dark:bg-black"
+    >
       <SectionHeader heading={heading} />
 
-      {/* Category Tabs */}
       <div className="flex justify-center items-center w-full px-2 sm:px-0">
         <div className="category-cont flex flex-nowrap md:flex-wrap overflow-x-auto my-5 border-2 border-indigo-500/50 rounded-4xl max-w-[90vw] bg-gray-100 dark:bg-gray-900 gap-2 md:gap-3 p-2 md:p-4 text-xs md:text-sm shadow-inner dark:shadow-gray-900/20">
           {skillCategories.map((category, index) => (
@@ -71,7 +135,7 @@ function SkillSection({ heading }) {
                   : "bg-gray-300 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-600"
               } transition-all duration-300 px-2 md:px-3 py-1 md:py-1.5 rounded-lg md:rounded-lg text-xs md:text-sm`}
               onClick={() => setSelectedCategory(category.title)}
-              whileTap={{ scale: 0.95 }} // Small tap effect
+              whileTap={{ scale: 0.95 }}
             >
               {category.title}
             </motion.button>
@@ -79,14 +143,13 @@ function SkillSection({ heading }) {
         </div>
       </div>
 
-      {/* Skill Display with Framer Motion */}
       <AnimatePresence mode="wait">
         <motion.div
-          key={selectedCategory} // Forces re-render on category change
-          initial={{ opacity: 0, y: 20 }} // Fade & slide in from bottom
-          animate={{ opacity: 1, y: 0 }} // Fade in & move to normal position
-          exit={{ opacity: 0, y: -20 }} // Fade out & slide up
-          transition={{ duration: 0.5, ease: "easeOut" }} // Smooth transition
+          key={selectedCategory}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           className="md:p-10 mt-5 p-5 flex flex-wrap justify-center gap-10"
         >
           {skillCategories

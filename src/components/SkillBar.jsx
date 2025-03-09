@@ -29,7 +29,7 @@ export default function SkillCircle({ name, icon, percentage, color }) {
 
   return (
     <div ref={ref} className="flex flex-col items-center">
-      <div className="relative w-32 h-32">
+      <div className="relative w-28 h-28">
         <svg className="absolute inset-0 w-full h-full transform -rotate-90">
           <circle
             cx="50%"
