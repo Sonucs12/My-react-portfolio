@@ -16,7 +16,7 @@ import { PiMicrosoftWordLogoFill } from "react-icons/pi";
 import { VscVscode } from "react-icons/vsc";
 import SkillCircle from "./SkillBar";
 
-s
+
 const skillCategories = [
   {
     title: "Basic Languages",
