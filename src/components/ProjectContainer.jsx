@@ -2,7 +2,7 @@ const ProjectContainer = ({ project }) => {
   return (
     <div className="w-80  mx-auto bg-white dark:bg-gray-900 border border-gray-300 dark:border-gray-700 rounded-3xl shadow-lg p-5 transition duration-300 flex flex-col space-y-3 transform hover:-translate-y-1 relative h-100">
       <div className="flex flex-col">
-        <h2 className=" text-purple-600 mb-1 text-2xl font-extrabold">
+        <h2 className=" text-purple-600 mb-1 nd:text-2xl text-2xl font-extrabold">
           {project.projectName}
         </h2>
         <p className="text-gray-800 dark:text-gray-200 text-xs">
