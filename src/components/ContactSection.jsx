@@ -19,7 +19,7 @@ function ContactSection({ heading }) {
         </div>
         <div className="md:w-[40%] flex items-center justify-center flex-col gap-5">
           <MotionWrapper>
-            <p className="text-white/80 text-2xl font-semibold text-center">
+            <p className="text-white/80 md:text-1xl text-md font-semibold text-center">
               Let's Connect On Social Media
             </p>
           </MotionWrapper>
