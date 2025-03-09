@@ -36,7 +36,7 @@ function HeroSection() {
             </span>
           </h1>
 
-          <p className="max-w-xl text-lg text-gray-600 dark:text-gray-300">
+          <p className="max-w-xl md:text-md text-md text-gray-600 dark:text-gray-300">
             Frontend Developer specializing in building modern web experiences
             with React, JavaScript, and Tailwind CSS
           </p>
