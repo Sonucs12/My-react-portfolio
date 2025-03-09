@@ -11,6 +11,7 @@ import ExperiencePage from "./pages/ExperiencePage.jsx";
 import InternshipPage from "./pages/InternshipPage.jsx";
 import EducationPage from "./pages/EducationPage.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
+import Footer from "./components/Footer.jsx";
 
 const heading = {
   about: {
@@ -52,6 +53,7 @@ const router = createBrowserRouter([
         <SkillSection heading={heading.skill} />
         <Projects heading={heading.projects} />
         <ContactSection heading={heading.contact} />
+        <Footer />
       </>
     ),
   },
