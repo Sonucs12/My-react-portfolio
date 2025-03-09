@@ -17,10 +17,10 @@ function HeroSection() {
   ];
 
   return (
-    <section id="home" className="relative h-screen overflow-hidden">
+    <section id="home" className="relative md:h-screen h-full overflow-hidden">
       <div
         className="bg-gradient-to-r from-green-100 via-yellow-100 to-blue-900 dark:bg-gradient-to-r dark:from-gray-900 dark:via-black 
-         dark:to-blue-900 flex h-full w-full items-center pl-8 t"
+         dark:to-blue-900 flex h-full w-full items-center pl-3 md:pr-0 md:pl-8"
       >
         <motion.div
           className="z-10 flex-1 space-y-6 md:space-y-8"
