@@ -93,11 +93,11 @@ function SkillSection({ heading }) {
   return (
     <section
       id="skill"
-      className="px-8 py-4 transition-all duration-500 bg-blue-200 dark:bg-black"
+      className="md:px-8 px-3 py-4 transition-all duration-500 bg-blue-200 dark:bg-black"
     >
       <SectionHeader heading={heading} />
 
-      <div className="md:p-10 mt-5 p-5 flex justify-center aling-center flex-wrap dark:bg-black rounded-4xl gap-x-10 gap-y-10 w-auto">
+      <div className="md:p-10 mt-5 p-5 flex justify-center aling-center flex-wrap dark:bg-black rounded-4xl gap-10 gap-y-10 w-auto">
         {skills.map((skill, index) => (
           <SkillCircle key={index} {...skill} />
         ))}
