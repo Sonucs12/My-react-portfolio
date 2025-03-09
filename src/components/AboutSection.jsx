@@ -20,11 +20,12 @@ function AboutMe({ heading }) {
     ><div className="md:px-8 px-3">
       <SeactionHeader heading={heading} />
 </div>
+<MotionWrapper>
       <div className="overflow-x-auto overflow-y-hidden pb-10 px-8">
         <div className="flex gap-10 md:h-screen h-[65vh]">
           <div className="flex flex-col min-w-[16rem]">
             {" "}
-            <MotionWrapper delay={0}>
+          
               <div
                 onClick={() => navigate(sections.about.path)}
                 className="cursor-pointer"
@@ -36,11 +37,11 @@ function AboutMe({ heading }) {
                 frontend technologies. My goal is to build
                 high-quality, efficient, and user-friendly web applications.
               </p>
-            </MotionWrapper>
+        
           </div>
 
           <div className="flex flex-col justify-end min-w-[18rem]">
-            <MotionWrapper delay={0.2}>
+        
               <div
                 onClick={() => navigate(sections.experience.path)}
                 className="cursor-pointer"
@@ -56,11 +57,11 @@ function AboutMe({ heading }) {
                 CSS, and Bootstrap. Contributed to optimizing performance and
                 user experience.
               </p>
-            </MotionWrapper>
+           
           </div>
 
           <div className="flex flex-col min-w-[17rem]">
-            <MotionWrapper delay={0.3}>
+        
               <div
                 onClick={() => navigate(sections.internship.path)}
                 className="cursor-pointer"
@@ -79,11 +80,11 @@ function AboutMe({ heading }) {
               <p className="text-gray-800 dark:text-gray-300 text-sm">
                 Responsible for creating landing page and a digital calculator.
               </p>
-            </MotionWrapper>
+          
           </div>
 
           <div className="flex flex-col justify-end min-w-[17rem]">
-            <MotionWrapper delay={0.4}>
+           
               <div
                 onClick={() => navigate(sections.education.path)}
                 className="cursor-pointer"
@@ -97,10 +98,10 @@ function AboutMe({ heading }) {
                 I have completed my diploma course in 2024 with{" "}
                 <b className="text-gray-900 dark:text-gray-200">9.08</b> CGPA.
               </p>{" "}
-            </MotionWrapper>
+          
           </div>
         </div>
-      </div>
+      </div></MotionWrapper>
     </section>
   );
 }
