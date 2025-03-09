@@ -48,7 +48,7 @@ function HeroSection() {
               to="projects"
               smooth={true}
               duration={500}
-              className="flex aling-center justify-center rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 px-6 md:py-3 py-2 font-semibold text-white transition-transform hover:scale-105 hover:shadow-lg dark:from-blue-600 dark:to-purple-600 cursor-pointer"
+              className="rounded-lg bg-gradient-to-r from-blue-500 to-purple-500 px-6 md:py-3 py-2 font-semibold text-white transition-transform hover:scale-105 hover:shadow-lg dark:from-blue-600 dark:to-purple-600 cursor-pointer"
             >
               View Projects
             </Link>

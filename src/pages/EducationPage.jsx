@@ -28,7 +28,7 @@ function EducationPage() {
   );
   
   return (
-    <div className="bg-gray-100 dark:bg-black transition-all duration-300 p-6">
+    <div className="bg-gray-100 dark:bg-black transition-all duration-300 p-6 pb-10">
       <PageHeading PageTitle={PageTitle} />
   
       <motion.div
