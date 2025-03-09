@@ -14,7 +14,7 @@ function ContactSection({ heading }) {
         <SectionHeader heading={heading} className="text-white" />
       </div>
       <div className="mt-10 flex justify-center flex-col md:flex-row gap-y-10">
-        <div className="h-[500px] flex items-center md:justify-center rounded-tr-[200px] bg-black md:w-[60%] overflow-hidden py-5 border-t-3 border-r-3 dark:border-indigo-700 border-white/70">
+        <div className="h-[500px] flex items-center justify-center rounded-tr-[200px] bg-black md:w-[60%] overflow-hidden py-5  border-t-3 border-r-3 dark:border-indigo-700 border-white/70">
           <ContactForm />
         </div>
         <div className="md:w-[40%] flex items-center justify-center flex-col gap-5">
