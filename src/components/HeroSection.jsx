@@ -71,7 +71,7 @@ function HeroSection() {
           viewport={{ once: false, amount: 0.2 }}
         >
           <img
-            src="src/assets/blur_edges (2).png"
+            src="/blur_edges (2).png"
             alt="Hero"
             className="h-full w-full object-cover"
           />
