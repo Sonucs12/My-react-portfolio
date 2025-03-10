@@ -14,6 +14,7 @@ const ProjectContainer = ({ project }) => {
         <img
           src={project.projectImg}
           alt={project.projectName}
+          loading="lazy"
           className="w-full h-full  object-cover hover:scale-[1.02] transition duration-300"
         />
       </div>
