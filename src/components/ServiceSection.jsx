@@ -28,7 +28,7 @@ const ServiceSection = () => {
   }, [feedbackList.length]);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 text-gray-800 dark:text-white p-4 md:p-8 transition-colors duration-300">
+    <div id="service" className="min-h-screen bg-white dark:bg-gray-900 text-gray-800 dark:text-white p-4 md:p-8 transition-colors duration-300 mb-8">
       <motion.div
         whileInView={{ opacity: 1, y: 0 }}
         initial={{ opacity: 0, y: -20 }}
@@ -116,7 +116,7 @@ const ServiceSection = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             initial={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.2 }}
             className="p-6 md:p-8 bg-gray-50 dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 text-center transition-all duration-300"
           >
             <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
@@ -136,7 +136,7 @@ const ServiceSection = () => {
         whileInView={{ opacity: 1 }}
         initial={{ opacity: 0 }}
         transition={{ duration: 0.7, delay: 0.3 }}
-        viewport={{ once: true }}
+        viewport={{ once: false, amount: 0.2 }}
         className="mt-16 md:mt-24"
       >
         <h3 className="text-2xl md:text-3xl font-semibold text-center mb-8">
@@ -158,7 +158,7 @@ const ServiceSection = () => {
                     whileInView={{ opacity: 1, scale: 1 }}
                     initial={{ opacity: 0, scale: 0.9 }}
                     transition={{ duration: 0.5 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: false, amount: 0.2 }}
                     className="min-w-full px-4"
                   >
                     <div className="p-6 md:p-8 bg-gray-50 dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700">
@@ -206,7 +206,7 @@ const ServiceSection = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             initial={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.2 }}
             className="p-6 bg-gray-50 dark:bg-gray-800 rounded-xl shadow text-center max-w-md mx-auto"
           >
             <p className="text-gray-500 dark:text-gray-400">
@@ -216,19 +216,13 @@ const ServiceSection = () => {
         )}
       </motion.div>
 
-      <motion.div
-        whileInView={{ opacity: 1, y: 0 }}
-        initial={{ opacity: 0, y: 20 }}
-        transition={{ duration: 0.5, delay: 0.6 }}
-        viewport={{ once: true }}
-        className="text-center mt-12 md:mt-16"
-      >
+      <div className="text-center mt-12 md:mt-16 ">
         <Link to="/feedback">
-          <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 md:text-md text-sm">
+          <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 md:text-md text-sm cursor-pointer">
             Give Feedback
           </button>
         </Link>
-      </motion.div>
+      </div>
     </div>
   );
 };
