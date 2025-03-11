@@ -17,28 +17,7 @@ function ContactSection({ heading }) {
       <div className=" relative mt-10 flex  flex-col md:flex-row gap-y-10">
         <div className=" flex flex-col items-center rounded-tr-[200px] bg-transparent md:w-[60%] w-[100%] overflow-hidden py-8 md:pl-8 md:pr-30 pr-10 pl-4   z-20">
           <ContactForm />
-  <MotionWrapper>
-          <div className="md:w-[100%] flex items-center md:flex-row justify-center flex-col gap-5 mt-8">
-          
-              <p className="text-white/80 md:text-1xl text-md font-semibold text-center">
-                Let's Connect On Social Media
-              </p>
-              <ContactInfo></ContactInfo>
-              <div className="space-y-2 mt-8">
-                <div className="flex items-center space-x-3">
-                  <IoMdMail className="text-white/80  dark:text-purple-600 w-6 h-6" />
-                  <p className="text-white text-sm md:text-md">
-                    onlysonuk2@gmail.com
-                  </p>
-                </div>
-
-                <div className="flex items-center space-x-3">
-                  <FaMapMarkerAlt className="text-white/80 dark:text-purple-600 w-6 h-6" />
-                  <p className="text-white text-sm md:text-md">Bihar, India</p>
-                </div>
-              </div>{" "}
-            
-          </div></MotionWrapper>{" "}
+  
         </div>
         <div className="md:opacity-100 opacity-10 absolute md:-right-10 -right-20 -top-18 z-10">
           <svg
@@ -244,7 +223,30 @@ function ContactSection({ heading }) {
             />
           </svg>
         </div>
+        
       </div>
+      <MotionWrapper>
+          <div className="md:w-[100%] flex items-center md:flex-row justify-center flex-col md: gap-5 mt-8 pb-8">
+          
+              <p className="text-white/80 md:text-1xl text-md font-semibold text-center">
+                Let's Connect On Social Media
+              </p>
+              <ContactInfo></ContactInfo>
+              <div className="space-y-2 mt-8">
+                <div className="flex items-center space-x-3">
+                  <IoMdMail className="text-white/80  dark:text-purple-600 w-6 h-6" />
+                  <p className="text-white text-sm md:text-md">
+                    onlysonuk2@gmail.com
+                  </p>
+                </div>
+
+                <div className="flex items-center space-x-3">
+                  <FaMapMarkerAlt className="text-white/80 dark:text-purple-600 w-6 h-6" />
+                  <p className="text-white text-sm md:text-md">Bihar, India</p>
+                </div>
+              </div>{" "}
+            
+          </div></MotionWrapper>{" "}
     </section>
   );
 }
