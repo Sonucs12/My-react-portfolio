@@ -90,10 +90,10 @@ const FeedbackPage = () => {
             </div>
             <div className="h-[25px]">
               {ratingMessage && (
-                <p className="text-green-400 text-xm">{ratingMessage}</p>
+                <p className="text-green-400 text-xs">{ratingMessage}</p>
               )}
               {errorMessage && (
-                <p className="text-red-400 text-xm">{errorMessage}</p>
+                <p className="text-red-400 text-xs">{errorMessage}</p>
               )}
             </div>
           </div>
