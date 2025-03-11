@@ -10,8 +10,10 @@ import AboutPage from "./pages/AboutPage.jsx";
 import ExperiencePage from "./pages/ExperiencePage.jsx";
 import InternshipPage from "./pages/InternshipPage.jsx";
 import EducationPage from "./pages/EducationPage.jsx";
+import FeedbackPage from "./pages/FeedbackPage.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import Footer from "./components/Footer.jsx";
+import ServiceSection from "./components/ServiceSection.jsx";
 
 const heading = {
   about: {
@@ -39,6 +41,7 @@ const menuItems = [
   { label: "About", to: "about" },
   { label: "Projects", to: "projects" },
   { label: "Contact", to: "contact" },
+  { label: "Service", to: "service" },
 ];
 
 const router = createBrowserRouter([
@@ -47,13 +50,22 @@ const router = createBrowserRouter([
     element: (
       <>
         {" "}
-        <Header logo="MyPortfolio" menuItems={menuItems} />
         <HeroSection />
         <AboutMe heading={heading.about} />
         <SkillSection heading={heading.skill} />
         <Projects heading={heading.projects} />
+        <ServiceSection></ServiceSection>
         <ContactSection heading={heading.contact} />
         <Footer />
+      </>
+    ),
+  },
+  {
+    path: "/feedback",
+    element: (
+      <>
+        <ScrollToTop />
+        <FeedbackPage />
       </>
     ),
   },
@@ -96,9 +108,12 @@ const router = createBrowserRouter([
 
 function App() {
   return (
-    <main className="transition-all duration-500 bg-gray-200 dark:bg-black">
-      <RouterProvider router={router} />
-    </main>
+    <>
+      <Header logo="MyPortfolio" menuItems={menuItems} />
+      <main className="transition-all duration-500 bg-white dark:bg-gray-900">
+        <RouterProvider router={router} />
+      </main>
+    </>
   );
 }
 
