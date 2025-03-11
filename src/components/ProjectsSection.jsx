@@ -228,7 +228,7 @@ function Projects({ heading }) {
         <div className="flex justify-center">
           <button
             onClick={handleShowMore}
-            className="px-4 py-2 text-xs md:text-sm cursor-pointer md:px-4 md:py-2 bg-indigo-700 text-white rounded-3xl hover:bg-indigo-600 transition duration-300"
+            className="px-4 py-2 mt-5 text-xs md:text-sm cursor-pointer md:px-4 md:py-2 bg-indigo-700 text-white rounded-3xl hover:bg-indigo-600 transition duration-300"
           >
             {visibleCount >= filteredProjects.length
               ? "Show Less"

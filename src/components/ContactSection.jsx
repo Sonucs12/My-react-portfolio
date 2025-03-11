@@ -46,7 +46,7 @@ function ContactSection({ heading }) {
               transform="translate(-93.27537 -144.85931)"
               fill="none"
               stroke="#3f3d56"
-              stroke-miterlimit="10"
+              strokeMiterlimit="10"
             />
             <rect
               x="303.45419"
