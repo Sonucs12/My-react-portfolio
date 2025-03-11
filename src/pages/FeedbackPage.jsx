@@ -31,9 +31,9 @@ const FeedbackPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-900 text-white p-8 relative">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-900 text-white md:px-8 py-8 px-4 relative">
       <div className="absolute top-0 left-0 w-full h-48 bg-gradient-to-r from-blue-500 to-purple-600 rounded-b-full"></div>
-      <div className="max-w-lg w-full bg-gray-800 p-8 rounded-lg shadow-xl relative z-10">
+      <div className="max-w-lg w-full bg-gray-800 md:px-8 py-8 px-4 rounded-lg shadow-xl relative z-10">
         <div className="text-center mb-6">
           <FaCommentDots className="text-blue-400 text-4xl mx-auto" />
           <h2 className="md:text-3xl text-2xl font-bold mt-2">
