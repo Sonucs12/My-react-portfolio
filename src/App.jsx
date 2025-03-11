@@ -50,6 +50,7 @@ const router = createBrowserRouter([
     element: (
       <>
         {" "}
+        <Header logo="MyPortfolio" menuItems={menuItems} />
         <HeroSection />
         <AboutMe heading={heading.about} />
         <SkillSection heading={heading.skill} />
@@ -109,7 +110,7 @@ const router = createBrowserRouter([
 function App() {
   return (
     <>
-      <Header logo="MyPortfolio" menuItems={menuItems} />
+    
       <main className="transition-all duration-500 bg-white dark:bg-gray-900">
         <RouterProvider router={router} />
       </main>
