@@ -8,24 +8,23 @@ function ContactSection({ heading }) {
   return (
     <section
       id="contact"
-      className="md:rounded-t-[40px] rounded-t-[20px] py-8 md:pb-0 md:pr-8 transition-all duration-500 bg-purple-600 dark:bg-black"
+      className="md:rounded-t-[40px] rounded-t-[20px] py-8 md:pb-0 md:pr-8 transition-all duration-500 bg-purple-600 dark:bg-black overflow-hidden"
     >
       <div className="md:pl-8 pl-3">
         <SectionHeader heading={heading} className="text-white" />
       </div>
-
-      <div className=" relative mt-10 flex  flex-col md:flex-row gap-y-10">
+      <div className=" relative mt-10 flex  flex-col md:flex-row gap-y-10 ">
         <div className=" flex flex-col items-center rounded-tr-[200px] bg-transparent md:w-[60%] w-[100%] overflow-hidden py-8 md:pl-8 md:pr-30 pr-10 pl-4   z-20">
           <ContactForm />
-  
         </div>
-        <div className="md:opacity-100 opacity-20 absolute md:-right-10 -right-20 -top-18 z-10">
+        <div
+          className="md:opacity-80 opacity-20 absolute md:-right-10 right-5 -top-25 md:-top-18 z-10 md:w-[650px]
+            md:h-[400px] h-[500px] w-[400px] "
+        >
           <svg
             id="aaafdec0-95c8-49a3-a8f8-64216c6da511"
             data-name="Layer 1"
             xmlns="http://www.w3.org/2000/svg"
-            width="800.44925"
-            height="400.28138"
             viewBox="0 0 1013.44925 610.28138"
           >
             <path
@@ -223,30 +222,28 @@ function ContactSection({ heading }) {
             />
           </svg>
         </div>
-        
       </div>
       <MotionWrapper>
-          <div className="md:w-[100%] flex items-center md:flex-row justify-center flex-col md:gap-55 mt-8 pb-8">
-          
-              <p className="text-white/80 md:text-1xl text-md font-semibold text-center">
-                Let's Connect On Social Media
+        <div className="md:w-[100%] flex items-center md:flex-row justify-center flex-col md:gap-55 mt-8 pb-8">
+          <p className="text-white/80 md:text-1xl text-md font-semibold text-center">
+            Let's Connect On Social Media
+          </p>
+          <ContactInfo></ContactInfo>
+          <div className="space-y-2 mt-8">
+            <div className="flex items-center space-x-3">
+              <IoMdMail className="text-white/80  dark:text-purple-600 w-6 h-6" />
+              <p className="text-white text-sm md:text-md">
+                onlysonuk2@gmail.com
               </p>
-              <ContactInfo></ContactInfo>
-              <div className="space-y-2 mt-8">
-                <div className="flex items-center space-x-3">
-                  <IoMdMail className="text-white/80  dark:text-purple-600 w-6 h-6" />
-                  <p className="text-white text-sm md:text-md">
-                    onlysonuk2@gmail.com
-                  </p>
-                </div>
+            </div>
 
-                <div className="flex items-center space-x-3">
-                  <FaMapMarkerAlt className="text-white/80 dark:text-purple-600 w-6 h-6" />
-                  <p className="text-white text-sm md:text-md">Bihar, India</p>
-                </div>
-              </div>{" "}
-            
-          </div></MotionWrapper>{" "}
+            <div className="flex items-center space-x-3">
+              <FaMapMarkerAlt className="text-white/80 dark:text-purple-600 w-6 h-6" />
+              <p className="text-white text-sm md:text-md">Bihar, India</p>
+            </div>
+          </div>{" "}
+        </div>
+      </MotionWrapper>{" "}
     </section>
   );
 }
