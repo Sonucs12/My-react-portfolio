@@ -50,106 +50,159 @@ const techMetadata = {
 const projects = [
   {
     projectName: "Personal Portfolio",
-    projectTitle: "After learning React.js, I created this portfolio to showcase my projects and skills.",
+    projectTitle:
+      "After learning React.js, I created this portfolio to showcase my projects and skills.",
     category: "React",
     projectImg: "/portfolio_react.png",
-    codeLink: "https://github.com/user/webdev",
-    viewLink: "https://webdev.com",
-    technologies: [techMetadata.React, techMetadata.Tailwind, techMetadata.JavaScript],
+    codeLink: "/feedback",
+    viewLink: "/",
+    technologies: [
+      techMetadata.React,
+      techMetadata.Tailwind,
+      techMetadata.JavaScript,
+    ],
   },
   {
     projectName: "To-Do App",
-    projectTitle: "Used to manage daily tasks with features like add, delete, and mark as completed.",
+    projectTitle:
+      "Used to manage daily tasks with features like add, delete, and mark as completed.",
     category: "Web Tools",
     projectImg: "/todo_app.png",
-    codeLink: "https://github.com/user/todo-app",
-    viewLink: "https://todo-app.com",
-    technologies: [techMetadata.HTML, techMetadata.CSS, techMetadata.JavaScript],
+    codeLink: "https://github.com/Sonucs12/To-do-list-app.git",
+    viewLink: "https://to-do-list-app-sonu.netlify.app/",
+    technologies: [
+      techMetadata.HTML,
+      techMetadata.CSS,
+      techMetadata.JavaScript,
+    ],
   },
   {
     projectName: "BMI Calculator",
     projectTitle: "Calculate BMI and get a categorized weight status.",
     category: "Web Tools",
     projectImg: "/bmi_calculator.png",
-    codeLink: "https://github.com/user/bmi-calculator",
-    viewLink: "https://bmi-calculator.com",
-    technologies: [techMetadata.HTML, techMetadata.CSS, techMetadata.JavaScript],
+    codeLink: "https://github.com/Sonucs12/BMI-calculator.git",
+    viewLink: "https://sonu-bmi-calculator.netlify.app/",
+    technologies: [
+      techMetadata.HTML,
+      techMetadata.CSS,
+      techMetadata.JavaScript,
+    ],
   },
   {
     projectName: "Digital Calculator",
-    projectTitle: "Has features of addition, subtraction, multiplication, division, and roots.",
+    projectTitle:
+      "Has features of addition, subtraction, multiplication, division, and roots.",
     category: "Web Tools",
     projectImg: "/digital_calculator.png",
-    codeLink: "https://github.com/user/reactproject",
-    viewLink: "https://reactproject.com",
-    technologies: [techMetadata.HTML, techMetadata.CSS, techMetadata.JavaScript],
+    codeLink: "https://github.com/Sonucs12/digital-calculator.git",
+    viewLink: "https://sonu-calculator.netlify.app/",
+    technologies: [
+      techMetadata.HTML,
+      techMetadata.CSS,
+      techMetadata.JavaScript,
+    ],
   },
   {
     projectName: "Tic-Tac-Toe Game",
-    projectTitle: "Play with two players, includes score tracking and a coin toss feature.",
+    projectTitle:
+      "Play with two players, includes score tracking and a coin toss feature.",
     category: "Games",
     projectImg: "/tic_tac_toe.png",
-    codeLink: "https://github.com/user/tic-tac-toe",
-    viewLink: "https://tic-tac-toe.com",
-    technologies: [techMetadata.HTML, techMetadata.CSS, techMetadata.JavaScript],
+    codeLink: "https://github.com/Sonucs12/Tic-Tac-Toe-game",
+    viewLink: "https://sonucs12.github.io/Tic-Tac-Toe-game/",
+    technologies: [
+      techMetadata.HTML,
+      techMetadata.CSS,
+      techMetadata.JavaScript,
+    ],
   },
   {
     projectName: "Fake Instagram Post Creator",
     projectTitle: "Create realistic-looking fake Instagram posts.",
     category: "Web Tools",
     projectImg: "/fake_instagram_post.png",
-    codeLink: "https://github.com/user/fake-instagram",
-    viewLink: "https://fake-instagram.com",
-    technologies: [techMetadata.HTML, techMetadata.CSS, techMetadata.JavaScript],
+    codeLink: "https://github.com/Sonucs12/Instagram-Post-Tempelate-Generator",
+    viewLink: "https://sonucs12.github.io/Instagram-Post-Tempelate-Generator/",
+    technologies: [
+      techMetadata.HTML,
+      techMetadata.CSS,
+      techMetadata.JavaScript,
+    ],
   },
   {
     projectName: "ATS Resume Maker",
     projectTitle: "Create ATS-friendly resumes with easy editing features.",
     category: "Web Tools",
     projectImg: "/ats_resume_maker.png",
-    codeLink: "https://github.com/user/ats-resume",
-    viewLink: "https://ats-resume.com",
-    technologies: [techMetadata.HTML, techMetadata.CSS, techMetadata.JavaScript],
+    codeLink: "https://github.com/Sonucs12/ATS-Resume-maker",
+    viewLink: "https://sonucs12.github.io/ATS-Resume-maker/",
+    technologies: [
+      techMetadata.HTML,
+      techMetadata.CSS,
+      techMetadata.JavaScript,
+    ],
   },
   {
     projectName: "Quiz App",
     projectTitle: "Create and play quizzes with a score dashboard.",
     category: "Web Tools",
     projectImg: "/quiz-app.png",
-    codeLink: "https://github.com/user/quiz-app",
-    viewLink: "https://quiz-app.com",
-    technologies: [techMetadata.HTML, techMetadata.CSS, techMetadata.JavaScript, techMetadata.Bootstrap, techMetadata.Firebase],
+    codeLink: "https://github.com/Sonucs12/QuizApp",
+    viewLink: "https://sonucs12.github.io/QuizApp/",
+    technologies: [
+      techMetadata.HTML,
+      techMetadata.CSS,
+      techMetadata.JavaScript,
+      techMetadata.Bootstrap,
+      techMetadata.Firebase,
+    ],
   },
   {
     projectName: "Rock Paper Scissors",
-    projectTitle: "Play against the computer with a score-tracking system and sound effects.",
+    projectTitle:
+      "Play against the computer with a score-tracking system and sound effects.",
     category: "Games",
     projectImg: "/rock_paper_scissors.png",
-    codeLink: "https://github.com/user/rock-paper-scissors",
-    viewLink: "https://rock-paper-scissors.com",
-    technologies: [techMetadata.HTML, techMetadata.CSS, techMetadata.JavaScript],
+    codeLink: "https://github.com/Sonucs12/Rock-paper-scissor.git",
+    viewLink: "https://sonu-rock-paper-scissor-game.netlify.app/",
+    technologies: [
+      techMetadata.HTML,
+      techMetadata.CSS,
+      techMetadata.JavaScript,
+    ],
   },
   {
     projectName: "HomiRep",
-    projectTitle: "UI for home repair services like plumbing, electrician, carpenter, etc.",
+    projectTitle:
+      "UI for home repair services like plumbing, electrician, carpenter, etc.",
     category: "UI & Web Design",
     projectImg: "/homerepair.png",
-    codeLink: "https://github.com/user/homirep",
-    viewLink: "https://homirep.com",
-    technologies: [techMetadata.HTML, techMetadata.CSS, techMetadata.JavaScript],
+    codeLink:
+      "https://github.com/Sonucs12/HOMIREP-a-techanicans-Booking-Website.git",
+    viewLink: "https://homirep.netlify.app/",
+    technologies: [
+      techMetadata.HTML,
+      techMetadata.CSS,
+      techMetadata.JavaScript,
+    ],
   },
   {
     projectName: "Personal Portfolio",
-    projectTitle: "After learning HTML, CSS, and JavaScript, I created this portfolio.",
+    projectTitle:
+      "After learning HTML, CSS, and JavaScript, I created this portfolio.",
     category: "UI & Web Design",
     projectImg: "/portfolio_html.png",
-    codeLink: "https://github.com/user/html-css-portfolio",
-    viewLink: "https://html-css-portfolio.com",
-    technologies: [techMetadata.HTML, techMetadata.CSS, techMetadata.JavaScript, techMetadata.Firebase],
+    codeLink: "/feedback",
+    viewLink: "https://sonucs-portfolio.netlify.app/",
+    technologies: [
+      techMetadata.HTML,
+      techMetadata.CSS,
+      techMetadata.JavaScript,
+      techMetadata.Firebase,
+    ],
   },
-  
 ];
-
 
 const categories = ["All", "React", "Web Tools", "Games", "UI & Web Design"];
 
@@ -211,10 +264,10 @@ function Projects({ heading }) {
             {filteredProjects.slice(0, visibleCount).map((project, index) => (
               <motion.div
                 key={project.projectName}
-                initial={{ opacity: 0, y: 30,}}
-                whileInView={{ opacity: 1, y: 0, }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: false, amount: 0.2 }}
-                transition={{ duration: 1, delay: 0.1,transition: "easeOut" }}
+                transition={{ duration: 1, delay: 0.1, transition: "easeOut" }}
                 className="px-2"
               >
                 <ProjectContainer project={project} />
