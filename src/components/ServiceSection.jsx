@@ -117,7 +117,7 @@ const ServiceSection = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: false, amount: 0.2 }}
-            className="p-6 md:p-8 bg-gray-50 dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 text-center transition-all duration-300"
+            className="p-6 md:p-8 bg-gray-50 dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-600 text-center transition-all duration-300 relative hover:rotate-6 hover:scale-104"
           >
             <div className="w-16 h-16 mx-auto mb-4 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
               {service.icon}
@@ -190,7 +190,7 @@ const ServiceSection = () => {
                   <button
                     key={index}
                     onClick={() => setCurrentIndex(index)}
-                    className={`md:h-3 md:w-3 h-1 w-1 rounded-full transition-colors ${
+                    className={`md:h-2 md:w-2 h-1 w-1 rounded-full transition-colors ${
                       currentIndex === index
                         ? "bg-blue-500 dark:bg-blue-400"
                         : "bg-gray-300 dark:bg-gray-600"
