@@ -22,16 +22,12 @@ function ExperiencePage() {
     visible: { opacity: 1, x: 0, y: 0, transition: { duration: 1 } },
   };
 
-  
+  const CalendarIcon = () => <FaCalendarAlt className="text-purple-600 mr-2" />;
 
-  const CalendarIcon = () => (
-    <FaCalendarAlt className="text-purple-600 mr-2" />
-  );
-  
   return (
     <div className="bg-gray-100 dark:bg-black transition-all duration-300 p-6">
       <PageHeading PageTitle={PageTitle} />
-  
+
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -50,7 +46,7 @@ function ExperiencePage() {
           <strong>6 months</strong> mastering React & Tailwind CSS through
           practical implementations.
         </motion.p>
-  
+
         <motion.div variants={containerVariants} className="mt-6 space-y-6">
           <motion.div variants={fadeInVariant} className="fade-in-up">
             <h3 className="text-base md:text-lg font-semibold text-gray-900 dark:text-white">
@@ -67,7 +63,7 @@ function ExperiencePage() {
               CSS techniques.
             </p>
           </motion.div>
-  
+
           <motion.div variants={fadeInVariant} className="fade-in-up">
             <h3 className="text-base md:text-lg font-semibold text-gray-900 dark:text-white">
               Grappltech Virtual Internship
@@ -75,15 +71,15 @@ function ExperiencePage() {
             <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 italic flex items-center">
               <CalendarIcon /> July 2024 (1 Month Intensive Program)
             </p>
-            <ul className="list-disc text-blue-500">
+            <ul className="list-disc text-blue-500 text-sm md:text-base">
               <li className="ml-4 text-gray-700 dark:text-gray-300">
-                Led development of a <strong>marketing landing page</strong> with{" "}
-                <strong>60% performance improvement</strong> using optimized
-                assets.
+                Led development of a <strong>marketing landing page</strong>{" "}
+                with <strong>60% performance improvement</strong> using
+                optimized assets.
               </li>
               <li className="ml-4 text-gray-700 dark:text-gray-300">
-                Implemented <strong>responsive design patterns</strong> supporting
-                25+ device breakpoints.
+                Implemented <strong>responsive design patterns</strong>{" "}
+                supporting 25+ device breakpoints.
               </li>
               <li className="ml-4 text-gray-700 dark:text-gray-300">
                 Integrated <strong>analytics tracking</strong> and{" "}
@@ -91,7 +87,7 @@ function ExperiencePage() {
               </li>
             </ul>
           </motion.div>
-  
+
           <motion.div variants={fadeInVariant} className="fade-in-up">
             <h3 className="text-base md:text-lg font-semibold text-gray-900 dark:text-white">
               OctaNet Services Virtual Training
@@ -99,7 +95,7 @@ function ExperiencePage() {
             <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 italic flex items-center">
               <CalendarIcon /> August 2024 (Project-Based Learning)
             </p>
-            <ul className="list-disc text-blue-500">
+            <ul className="list-disc text-blue-500 text-sm md:text-base">
               <li className="ml-4 text-gray-700 dark:text-gray-300">
                 Built a <strong>full-stack service booking system</strong> with
                 React frontend and Firebase backend.
@@ -114,7 +110,7 @@ function ExperiencePage() {
               </li>
             </ul>
           </motion.div>
-  
+
           <motion.div variants={fadeInVariant} className="fade-in-up">
             <h3 className="text-base md:text-lg font-semibold text-gray-900 dark:text-white">
               Core Technology Expertise
@@ -122,7 +118,7 @@ function ExperiencePage() {
             <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 italic flex items-center">
               <CalendarIcon /> Continuous Development Since 2021
             </p>
-            <ul className="list-disc text-blue-500">
+            <ul className="list-disc text-blue-500 text-sm md:text-base">
               <li className="ml-4 text-gray-700 dark:text-gray-300">
                 <strong>HTML5/CSS3</strong>: Semantic markup, CSS Grid/Flexbox,
                 responsive design principles.
@@ -145,10 +141,6 @@ function ExperiencePage() {
       </motion.div>
     </div>
   );
-  
-
-  
-  
 }
 
 export default ExperiencePage;
