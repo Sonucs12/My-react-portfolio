@@ -140,7 +140,7 @@ const ServiceSection = () => {
         className="mt-16 md:mt-24"
       >
         <h3 className="text-2xl md:text-3xl font-semibold text-center mb-8">
-          User Feedback
+          Visitors Feedback
         </h3>
 
         {feedbackList.length > 0 ? (
@@ -219,7 +219,7 @@ const ServiceSection = () => {
       <div className="text-center mt-12 md:mt-16 ">
         <Link to="/feedback">
           <button className="px-6 py-3 bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-300 transform hover:scale-105 md:text-md text-sm cursor-pointer">
-            Give Feedback
+            Add your feedback
           </button>
         </Link>
       </div>
