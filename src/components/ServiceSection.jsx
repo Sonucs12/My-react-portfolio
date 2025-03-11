@@ -145,7 +145,7 @@ const ServiceSection = () => {
 
         {feedbackList.length > 0 ? (
           <div className="relative overflow-hidden">
-            <div className="max-w-4xl mx-auto px-4">
+            <div className="max-w-4xl mx-auto">
               <motion.div
                 ref={feedbackRef}
                 animate={{ x: `-${currentIndex * 100}%` }}
@@ -190,7 +190,7 @@ const ServiceSection = () => {
                   <button
                     key={index}
                     onClick={() => setCurrentIndex(index)}
-                    className={`h-3 w-3 rounded-full transition-colors ${
+                    className={`md:h-3 md:w-3 h-1 w-1 rounded-full transition-colors ${
                       currentIndex === index
                         ? "bg-blue-500 dark:bg-blue-400"
                         : "bg-gray-300 dark:bg-gray-600"
