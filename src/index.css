@@ -9,10 +9,16 @@ ul {
 ul li::marker {
   color: purple;
 }
-html {
-  scrollbar-gutter: stable;
-  }
 
+body {
+  font-family: "Poppins", sans-serif;
+  scrollbar-gutter: stable;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none; 
+  -moz-user-select: none; 
+  -ms-user-select: none; 
+}
 
 input:-webkit-autofill,
 input:-webkit-autofill:hover,

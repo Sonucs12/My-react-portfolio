@@ -41,9 +41,10 @@ const heading = {
 const menuItems = [
   { label: "Home", to: "home" },
   { label: "About", to: "about" },
+  { label: "Skills", to: "skills" },
   { label: "Projects", to: "projects" },
-  { label: "Contact", to: "contact" },
   { label: "Service", to: "service" },
+  { label: "Contact", to: "contact" },
 ];
 
 const router = createBrowserRouter([

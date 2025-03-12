@@ -5,7 +5,7 @@ const ProjectContainer = ({ project }) => {
         <h2 className=" text-purple-600 mb-1 nd:text-2xl text-2xl font-extrabold">
           {project.projectName}
         </h2>
-        <p className="text-gray-800 dark:text-gray-200 text-sm">
+        <p className="text-gray-800 dark:text-gray-300 text-sm">
           {project.projectTitle}
         </p>
       </div>

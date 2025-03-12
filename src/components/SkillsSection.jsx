@@ -163,7 +163,7 @@ function SkillSection({ heading }) {
 
   return (
     <section
-      id="skill"
+      id="skills"
       className="md:px-8 px-3 py-4 transition-all duration-500 bg-blue-200 dark:bg-black"
     >
       <SectionHeader heading={heading} />
