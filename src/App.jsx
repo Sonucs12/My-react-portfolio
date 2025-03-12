@@ -14,6 +14,7 @@ import FeedbackPage from "./pages/FeedbackPage.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import Footer from "./components/Footer.jsx";
 import ServiceSection from "./components/ServiceSection.jsx";
+import ResumePopup from "./components/ResumePopup.jsx";
 
 const heading = {
   about: {
@@ -111,6 +112,7 @@ function App() {
     <>
       <main className="transition-all duration-500 bg-white dark:bg-gray-900">
         <RouterProvider router={router} />
+        <ResumePopup ></ResumePopup>
       </main>
     </>
   );
