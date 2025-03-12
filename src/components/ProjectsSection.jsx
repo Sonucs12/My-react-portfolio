@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback, useMemo, memo } from "react";
 import {
   SiHtml5,
   SiCss3,
@@ -12,9 +12,10 @@ import {
 } from "react-icons/si";
 
 import ProjectContainer from "./ProjectContainer";
-import SectionHeader from "./SeactionHeader";
+import SectionHeader from "./SeactionHeader"; // Note: There's a typo in the original import, keeping it as is
 import { motion, AnimatePresence } from "framer-motion";
 
+// Move all static data outside the component to prevent unnecessary re-creation
 const techIcons = {
   HTML: SiHtml5,
   CSS: SiCss3,
@@ -206,22 +207,64 @@ const projects = [
 
 const categories = ["All", "React", "Web Tools", "Games", "UI & Web Design"];
 
+// Memoize CategoryButton component to prevent unnecessary re-renders
+const CategoryButton = memo(({ category, selectedCategory, onClick }) => (
+  <button
+    className={`cursor-pointer whitespace-nowrap ${
+      selectedCategory === category
+        ? "bg-indigo-700 text-white shadow-md"
+        : "bg-gray-300 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-600"
+    } transition-all duration-300 px-2 md:px-3 py-1 md:py-1.5 rounded-lg md:rounded-lg text-sm`}
+    onClick={onClick}
+  >
+    {category}
+  </button>
+));
+
+// Memoize ProjectItem component
+const ProjectItem = memo(({ project }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: false, amount: 0.2 }}
+    transition={{ duration: 1, delay: 0.1 }}
+    className="px-2"
+  >
+    <ProjectContainer project={project} />
+  </motion.div>
+));
+
 function Projects({ heading }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [visibleCount, setVisibleCount] = useState(3);
 
-  const filteredProjects =
+  // Memoize filtered projects to avoid recalculation on every render
+  const filteredProjects = useMemo(() => 
     selectedCategory === "All"
       ? projects
-      : projects.filter((project) => project.category === selectedCategory);
+      : projects.filter((project) => project.category === selectedCategory),
+    [selectedCategory]
+  );
 
-  const handleShowMore = () => {
+  // Memoize the visible projects
+  const visibleProjects = useMemo(() => 
+    filteredProjects.slice(0, visibleCount),
+    [filteredProjects, visibleCount]
+  );
+
+  // Use useCallback for event handlers to prevent recreations on each render
+  const handleCategoryClick = useCallback((category) => {
+    setSelectedCategory(category);
+    setVisibleCount(3);
+  }, []);
+
+  const handleShowMore = useCallback(() => {
     if (visibleCount >= filteredProjects.length) {
       setVisibleCount(3);
     } else {
       setVisibleCount((prev) => prev + 3);
     }
-  };
+  }, [visibleCount, filteredProjects.length]);
 
   return (
     <section
@@ -232,21 +275,13 @@ function Projects({ heading }) {
 
       <div className="flex justify-center items-center w-full px-2 sm:px-0">
         <div className="category-cont flex flex-nowrap md:flex-wrap overflow-x-auto my-5 border-2 border-indigo-500/50 rounded-4xl max-w-[90vw] bg-gray-100 dark:bg-gray-900 gap-2 md:gap-3 p-2 md:p-4 text-sm shadow-inner dark:shadow-gray-900/20">
-          {categories.map((category, index) => (
-            <button
-              key={index}
-              className={`cursor-pointer whitespace-nowrap ${
-                selectedCategory === category
-                  ? "bg-indigo-700 text-white shadow-md"
-                  : "bg-gray-300 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-600"
-              } transition-all duration-300 px-2 md:px-3 py-1 md:py-1.5 rounded-lg md:rounded-lg text-sm`}
-              onClick={() => {
-                setSelectedCategory(category);
-                setVisibleCount(3);
-              }}
-            >
-              {category}
-            </button>
+          {categories.map((category) => (
+            <CategoryButton
+              key={category}
+              category={category}
+              selectedCategory={selectedCategory}
+              onClick={() => handleCategoryClick(category)}
+            />
           ))}
         </div>
       </div>
@@ -261,17 +296,8 @@ function Projects({ heading }) {
             transition={{ duration: 0.5 }}
             className="flex flex-wrap justify-center gap-5"
           >
-            {filteredProjects.slice(0, visibleCount).map((project, index) => (
-              <motion.div
-                key={project.projectName}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.2 }}
-                transition={{ duration: 1, delay: 0.1, transition: "easeOut" }}
-                className="px-2"
-              >
-                <ProjectContainer project={project} />
-              </motion.div>
+            {visibleProjects.map((project) => (
+              <ProjectItem key={`${project.projectName}-${project.category}`} project={project} />
             ))}
           </motion.div>
         </AnimatePresence>
