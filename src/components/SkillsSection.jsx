@@ -117,7 +117,7 @@ const CategoryButton = memo(({ title, isSelected, onClick }) => (
       isSelected
         ? "bg-indigo-700 text-white shadow-md"
         : "bg-gray-300 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-600"
-    } transition-all duration-300 px-2 md:px-3 py-1 md:py-1.5 rounded-lg md:rounded-lg text-xs md:text-sm`}
+    } transition-all duration-300 px-3 py-1.5 rounded-lg md:rounded-lg text-xs md:text-sm`}
     onClick={onClick}
     whileTap={{ scale: 0.80 }}
   >
@@ -169,7 +169,7 @@ function SkillSection({ heading }) {
       <SectionHeader heading={heading} />
 
       <div className="flex justify-center items-center w-full px-2 sm:px-0">
-        <div className="category-cont flex flex-nowrap md:flex-wrap overflow-x-auto my-5 border-2 border-indigo-500/50 rounded-4xl max-w-[90vw] bg-gray-100 dark:bg-gray-900 gap-2 md:gap-3 p-2 md:p-4 text-xs md:text-sm shadow-inner dark:shadow-gray-900/20">
+        <div className="category-cont flex flex-nowrap md:flex-wrap overflow-x-auto my-5 border-2 border-indigo-500/50 rounded-4xl max-w-[90vw] bg-gray-100 dark:bg-gray-900 gap-2 md:gap-3 p-3 md:p-4 text-xs md:text-sm shadow-inner dark:shadow-gray-900/20">
           {skillCategories.map((category, index) => (
             <CategoryButton
               key={index}
