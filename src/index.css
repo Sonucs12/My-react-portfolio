@@ -3,18 +3,16 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 ul {
-  list-style-type: disc; 
+  list-style-type: disc;
 }
 
 ul li::marker {
   color: purple;
 }
+html {
+  scrollbar-gutter: stable;
+  }
 
-body {
-  font-family: "Poppins", sans-serif;
-  background-color: #b8b8b8;
-  overflow-x: hidden;
-}
 
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
@@ -29,7 +27,6 @@ input:-webkit-autofill:active {
 
 ::-webkit-scrollbar-track {
   background: black;
-  
 }
 ::-webkit-scrollbar {
   width: 4px;
@@ -45,11 +42,11 @@ input:-webkit-autofill:active {
   cursor: pointer;
 }
 
-.container-scroll::-webkit-scrollbar {
-display: none;
+.container-scroll::-webkit-scrollbar,
+iframe body::-webkit-scrollbar {
+  display: none;
 }
 
-
-.category-cont::-webkit-scrollbar{
+.category-cont::-webkit-scrollbar {
   display: none;
 }
