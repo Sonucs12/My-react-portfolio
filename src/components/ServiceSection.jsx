@@ -71,7 +71,7 @@ const FeedbackCard = memo(({ feedback }) => (
         </div>
       </div>
     </div>
-    <p className="text-gray-600 dark:text-gray-400 italic">
+    <p className="text-gray-600 dark:text-gray-400 italic text-sm">
       {feedback.message}
     </p>
   </div>
