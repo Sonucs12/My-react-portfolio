@@ -12,10 +12,9 @@ import {
 } from "react-icons/si";
 
 import ProjectContainer from "./ProjectContainer";
-import SectionHeader from "./SeactionHeader"; // Note: There's a typo in the original import, keeping it as is
+import SectionHeader from "./SeactionHeader";
 import { motion, AnimatePresence } from "framer-motion";
 
-// Move all static data outside the component to prevent unnecessary re-creation
 const techIcons = {
   HTML: SiHtml5,
   CSS: SiCss3,
@@ -207,7 +206,6 @@ const projects = [
 
 const categories = ["All", "React", "Web Tools", "Games", "UI & Web Design"];
 
-// Memoize CategoryButton component to prevent unnecessary re-renders
 const CategoryButton = memo(({ category, selectedCategory, onClick }) => (
   <button
     className={`cursor-pointer whitespace-nowrap ${
@@ -221,7 +219,6 @@ const CategoryButton = memo(({ category, selectedCategory, onClick }) => (
   </button>
 ));
 
-// Memoize ProjectItem component
 const ProjectItem = memo(({ project }) => (
   <motion.div
     initial={{ opacity: 0, y: 30 }}
@@ -238,21 +235,19 @@ function Projects({ heading }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [visibleCount, setVisibleCount] = useState(3);
 
-  // Memoize filtered projects to avoid recalculation on every render
-  const filteredProjects = useMemo(() => 
-    selectedCategory === "All"
-      ? projects
-      : projects.filter((project) => project.category === selectedCategory),
+  const filteredProjects = useMemo(
+    () =>
+      selectedCategory === "All"
+        ? projects
+        : projects.filter((project) => project.category === selectedCategory),
     [selectedCategory]
   );
 
-  // Memoize the visible projects
-  const visibleProjects = useMemo(() => 
-    filteredProjects.slice(0, visibleCount),
+  const visibleProjects = useMemo(
+    () => filteredProjects.slice(0, visibleCount),
     [filteredProjects, visibleCount]
   );
 
-  // Use useCallback for event handlers to prevent recreations on each render
   const handleCategoryClick = useCallback((category) => {
     setSelectedCategory(category);
     setVisibleCount(3);
@@ -297,7 +292,10 @@ function Projects({ heading }) {
             className="flex flex-wrap justify-center gap-5"
           >
             {visibleProjects.map((project) => (
-              <ProjectItem key={`${project.projectName}-${project.category}`} project={project} />
+              <ProjectItem
+                key={`${project.projectName}-${project.category}`}
+                project={project}
+              />
             ))}
           </motion.div>
         </AnimatePresence>
