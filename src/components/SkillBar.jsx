@@ -60,7 +60,7 @@ export default function SkillCircle({ name, icon, percentage, color }) {
           {icon}
         </div>
       </div>
-      <h3 className="text-sm mt-2 text-gray-800 dark:text-white">{name}</h3>
+      <h3 className="text-sm md:mt-2 text-gray-800 dark:text-white">{name}</h3>
       <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
         {percentage}%
       </p>

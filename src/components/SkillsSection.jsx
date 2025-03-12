@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useMemo, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import SectionHeader from "./SeactionHeader";
 import {
@@ -15,7 +15,6 @@ import { SiTailwindcss, SiFirebase } from "react-icons/si";
 import { PiMicrosoftWordLogoFill } from "react-icons/pi";
 import { VscVscode } from "react-icons/vsc";
 import SkillCircle from "./SkillBar";
-
 
 const skillCategories = [
   {
@@ -112,9 +111,54 @@ const skillCategories = [
   },
 ];
 
+const CategoryButton = memo(({ title, isSelected, onClick }) => (
+  <motion.button
+    className={`cursor-pointer whitespace-nowrap flex items-center justify-center ${
+      isSelected
+        ? "bg-indigo-700 text-white shadow-md"
+        : "bg-gray-300 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-600"
+    } transition-all duration-300 px-2 md:px-3 py-1 md:py-1.5 rounded-lg md:rounded-lg text-sm`}
+    onClick={onClick}
+    whileTap={{ scale: 0.80 }}
+  >
+    {title}
+  </motion.button>
+));
+
+
+const SkillDisplay = memo(({ selectedCategory }) => {
+  const selectedSkills = useMemo(() => 
+    skillCategories.find(category => category.title === selectedCategory)?.skills || [],
+    [selectedCategory]
+  );
+
+  return (
+    <AnimatePresence mode="wait">
+      <motion.div
+        key={selectedCategory}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -20 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="md:p-8  p-5 flex flex-wrap justify-center gap-10"
+      >
+        {selectedSkills.map((skill, idx) => (
+          <SkillCircle key={idx} {...skill} />
+        ))}
+      </motion.div>
+    </AnimatePresence>
+  );
+});
+
 function SkillSection({ heading }) {
   const [selectedCategory, setSelectedCategory] = useState(
     skillCategories[0].title
+  );
+
+
+  const handleCategorySelect = useMemo(() => 
+    (categoryTitle) => () => setSelectedCategory(categoryTitle),
+    []
   );
 
   return (
@@ -127,40 +171,19 @@ function SkillSection({ heading }) {
       <div className="flex justify-center items-center w-full px-2 sm:px-0">
         <div className="category-cont flex flex-nowrap md:flex-wrap overflow-x-auto my-5 border-2 border-indigo-500/50 rounded-4xl max-w-[90vw] bg-gray-100 dark:bg-gray-900 gap-2 md:gap-3 p-2 md:p-4 text-xs md:text-sm shadow-inner dark:shadow-gray-900/20">
           {skillCategories.map((category, index) => (
-            <motion.button
+            <CategoryButton
               key={index}
-              className={`cursor-pointer whitespace-nowrap ${
-                selectedCategory === category.title
-                  ? "bg-indigo-700 text-white shadow-md"
-                  : "bg-gray-300 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-600"
-              } transition-all duration-300 px-2 md:px-3 py-1 md:py-1.5 rounded-lg md:rounded-lg text-sm`}
-              onClick={() => setSelectedCategory(category.title)}
-              whileTap={{ scale: 0.95 }}
-            >
-              {category.title}
-            </motion.button>
+              title={category.title}
+              isSelected={selectedCategory === category.title}
+              onClick={handleCategorySelect(category.title)}
+            />
           ))}
         </div>
       </div>
 
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={selectedCategory}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="md:p-10 mt-5 p-5 flex flex-wrap justify-center gap-10"
-        >
-          {skillCategories
-            .find((category) => category.title === selectedCategory)
-            ?.skills.map((skill, idx) => (
-              <SkillCircle key={idx} {...skill} />
-            ))}
-        </motion.div>
-      </AnimatePresence>
+      <SkillDisplay selectedCategory={selectedCategory} />
     </section>
   );
 }
 
-export default SkillSection;
+export default memo(SkillSection);
