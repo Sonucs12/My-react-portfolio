@@ -28,7 +28,7 @@ const ResumeButton = () => {
 
   return (
     <button
-      className={`fixed bottom-6 right-6 z-50 bg-gradient-to-r from-blue-600 to-indigo-700 text-white 
+      className={`fixed bottom-6 right-3 z-50 bg-gradient-to-r from-blue-600 to-indigo-700 text-white 
        hover:shadow-xl hover:scale-102 cursor-pointer transition-all duration-300 font-medium flex items-center justify-center
       ${
         isMobile
