@@ -169,7 +169,7 @@ function SkillSection({ heading }) {
       <SectionHeader heading={heading} />
 
       <div className="flex justify-center items-center w-full px-2 sm:px-0">
-        <div className="category-cont flex flex-nowrap md:flex-wrap overflow-x-auto my-5 border-2 border-indigo-500/50 rounded-4xl max-w-[90vw] bg-gray-100 dark:bg-gray-900 gap-2 md:gap-3 p-3 md:p-4 text-xs md:text-sm shadow-inner dark:shadow-gray-900/20">
+        <div className="category-cont flex flex-nowrap md:flex-wrap overflow-x-auto my-5 border-2 border-indigo-500/50 rounded-4xl max-w-[90vw] bg-gray-100 dark:bg-gray-900 gap-2 md:gap-3 p-2.5 md:p-4 text-xs md:text-sm shadow-inner dark:shadow-gray-900/20">
           {skillCategories.map((category, index) => (
             <CategoryButton
               key={index}
