@@ -15,6 +15,7 @@ import ScrollToTop from "./components/ScrollToTop.jsx";
 import Footer from "./components/Footer.jsx";
 import ServiceSection from "./components/ServiceSection.jsx";
 import ResumePopup from "./components/ResumePopup.jsx";
+import ResumePage from "./pages/ResumePage.jsx";
 
 const heading = {
   about: {
@@ -57,16 +58,27 @@ const router = createBrowserRouter([
         <Projects heading={heading.projects} />
         <ServiceSection></ServiceSection>
         <ContactSection heading={heading.contact} />
+        <ResumePopup></ResumePopup>
         <Footer />
       </>
     ),
   },
+
   {
     path: "/feedback",
     element: (
       <>
         <ScrollToTop />
         <FeedbackPage />
+      </>
+    ),
+  },
+  {
+    path: "/resumepage",
+    element: (
+      <>
+        <ScrollToTop />
+        <ResumePage />
       </>
     ),
   },
@@ -112,7 +124,7 @@ function App() {
     <>
       <main className="transition-all duration-500 bg-white dark:bg-gray-900">
         <RouterProvider router={router} />
-        <ResumePopup ></ResumePopup>
+        
       </main>
     </>
   );
