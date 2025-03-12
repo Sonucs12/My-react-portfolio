@@ -2,7 +2,7 @@ function SectionHeader({ heading, className = "" }) {
   return (
     <div className="flex flex-col items-start space-y-1">
       <h1
-        className={`md:text-5xl text-3xl font-extrabold relative z-10 m-0 dark:text-gray-100 ${className}`}
+        className={`md:text-5xl text-4xl font-extrabold relative z-10 m-0 dark:text-gray-100 ${className}`}
       >
         {heading.title}
       </h1>
