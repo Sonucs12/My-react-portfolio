@@ -6,7 +6,7 @@ const ProjectContainer = ({ project }) => {
         <h2 className=" text-purple-600 mb-1 nd:text-2xl text-2xl font-extrabold">
           {project.projectName}
         </h2>
-        <p className="text-gray-800 dark:text-gray-300 md:text-sm ">
+        <p className="text-gray-800 dark:text-gray-300 text-sm ">
           {project.projectTitle}
         </p>
       </div>
@@ -19,7 +19,7 @@ const ProjectContainer = ({ project }) => {
           className="w-full h-full  object-cover hover:scale-[1.02] transition duration-300"
         />
       </div>
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-2">
       <div className="flex justify-between mt-3 space-x-2">
   <a
     href={project.codeLink}
