@@ -1,9 +1,11 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
-import MotionWrapper from "./MotionWrapper";
 
 const ContactForm = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [placeholders, setPlaceholders] = useState({
     name: "Good Name",
@@ -71,48 +73,84 @@ const ContactForm = () => {
     return isValid;
   };
 
-
   const fadeInUp = {
     hidden: { opacity: 0, y: 50 },
     visible: (delay) => ({
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: "easeOut", delay }, 
+      transition: { duration: 0.6, ease: "easeOut", delay },
     }),
   };
 
   return (
- 
-    <div className="w-[100%] text-white"> <MotionWrapper>
-      <form id="contact-form" onSubmit={handleSubmit} className="flex flex-col gap-6">
-        <input type="hidden" name="access_key" value="47b48d01-6c62-4c81-ad9d-4b89f236fb6b" />
+    <div className="w-[100%] text-white">
+      <form
+        id="contact-form"
+        onSubmit={handleSubmit}
+        className="flex flex-col gap-6"
+      >
+        <input
+          type="hidden"
+          name="access_key"
+          value="47b48d01-6c62-4c81-ad9d-4b89f236fb6b"
+        />
 
-       
         <div className="flex flex-col">
-          <label htmlFor="name" className="text-md">Name</label>
-          <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} placeholder={placeholders.name} className="bg-transparent border-b-2 border-white/80 outline-none text-white dark:text-gray-300 py-2 text-sm" />
+          <label htmlFor="name" className="text-md">
+            Name
+          </label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            placeholder={placeholders.name}
+            className="bg-transparent border-b-2 border-yellow-300 outline-none text-white dark:text-gray-300 py-2 text-sm"
+          />
         </div>
 
-       
         <div className="flex flex-col">
-          <label htmlFor="email" className="text-md">Email</label>
-          <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} placeholder={placeholders.email} className="bg-transparent border-b-2 border-white/80 outline-none text-white dark:text-gray-300 py-2 text-sm" />
+          <label htmlFor="email" className="text-md">
+            Email
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value={formData.email}
+            onChange={handleChange}
+            placeholder={placeholders.email}
+            className="bg-transparent border-b-2 border-yellow-300 outline-none text-white dark:text-gray-300 py-2 text-sm"
+          />
         </div>
 
-       
         <div className="flex flex-col">
-          <label htmlFor="message" className="text-md">Message</label>
-          <textarea id="message" name="message" rows="4" value={formData.message} onChange={handleChange} placeholder={placeholders.message} className="bg-transparent border-b-2 border-white/80 outline-none text-white dark:text-gray-300 py-2 resize-none text-sm"></textarea>
+          <label htmlFor="message" className="text-md">
+            Message
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows="4"
+            value={formData.message}
+            onChange={handleChange}
+            placeholder={placeholders.message}
+            className="bg-transparent border-b-2 border-yellow-300 outline-none text-white dark:text-gray-300 py-2 resize-none text-sm"
+          ></textarea>
         </div>
 
-      
         <div className="flex justify-end">
-          <button type="submit" disabled={isSubmitting} className="flex items-center justify-center w-40 py-2 font-medium text-sm rounded-full border-1 border-gray-300 bg-white/80 dark:text-white text-black dark:bg-indigo-700 dark:hover:bg-indigo-600 hover:bg-indigo-300 transition-all duration-300 disabled:bg-gray-500 cursor-pointer">
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="flex items-center justify-center w-40 py-2 font-medium text-sm rounded-full border-1 border-gray-300 bg-white/80 dark:text-white text-black dark:bg-indigo-700 dark:hover:bg-indigo-600 hover:bg-indigo-300 transition-all duration-300 disabled:bg-gray-500 cursor-pointer"
+          >
             {isSubmitting ? "Sending..." : "Send"}
             <i className="fa-solid fa-arrow-right ml-2"></i>
           </button>
         </div>
-      </form></MotionWrapper>
+      </form>
     </div>
   );
 };
