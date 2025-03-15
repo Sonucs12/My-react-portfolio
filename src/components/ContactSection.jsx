@@ -1,43 +1,44 @@
 import ContactForm from "./ContactForm";
 import ContactInfo from "./Contactinfo";
-import SectionHeader from "./SeactionHeader";
 import { IoMdMail } from "react-icons/io";
 import { FaMapMarkerAlt } from "react-icons/fa";
 import { MdOutlineMarkEmailRead } from "react-icons/md";
-
 import Lottie from "lottie-react";
 import contactAnimation from "../assets/animation/contact-animation.json";
-
+import { motion } from "framer-motion";
 function ContactSection({ heading }) {
   return (
     <section
       id="contact"
       className="md:rounded-t-[40px] rounded-t-[20px] py-12  pr-4 pl-4 md:pb-0 md:pr-8 transition-all duration-500 bg-gradient-to-b from-purple-700 to-purple-900 dark:from-black dark:to-gray-900 overflow-hidden"
     >
-      <SectionHeader heading={heading} className="text-white" />
-
-      <div className="md:pl-8 pl-3 text-center w-full flex items-center justify-center">
-        <p className="text-white/90 text-base md:text-4xl mt-3   leading-relaxed">
+      <motion.div
+        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: -20 }}
+        transition={{ duration: 1 }}
+        viewport={{ once: false, duration: 0.2 }}
+        
+      
+        
+        className="md:pl-8 pl-3 text-center w-full flex items-center
+        justify-center flex-col">
+        <p className="text-white/90 text-3xl  md:text-4xl mt-3   leading-relaxed">
           <strong className="text-yellow-300">
             Looking for a skilled web developer?
           </strong>{" "}
-          <br />
-          I’m{" "}
-          <strong className="text-blue-300">
-            open for freelance projects
-          </strong>{" "}
-          and <strong className="text-blue-300">collaborations</strong>. <br/>Let’s
-          create, something{" "}
-          <strong className="text-blue-300">amazing together!</strong>
         </p>
-      </div>
+        <p className="text-2xl text-blue-300">
+          I’m open for freelance projects and Let’s create, something amazing
+          together!
+        </p>
+      </motion.div>
 
       <div className="relative mt-12 flex flex-col md:flex-row items-center justify-center gap-y-10">
-        <div className="flex justify-center w-full md:w-1/2">
+        <div className="flex justify-center w-full h-full md:w-1/2">
           <Lottie
             animationData={contactAnimation}
             loop={true}
-            className="w-full max-w-sm md:max-w-lg drop-shadow-lg"
+            className="w-full h-full max-w-lg"
           />
         </div>
 
@@ -59,12 +60,18 @@ function ContactSection({ heading }) {
       </div>
 
       <div className="md:w-[100%] flex items-center justify-center flex-col gap-6 mt-12 pb-8">
-        <p className="text-white/90 text-lg md:text-xl font-semibold text-center">
-          🔗{" "}
+
+        <motion.p
+       
+        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: -20 }}
+        transition={{ duration: 1 }}
+        viewport={{ once: false, duration: 0.2 }} 
+         className="text-white/90 text-lg md:text-xl font-semibold text-center">
           <strong className="text-blue-300 md:text-4xl">
             Let’s Connect on Social Media!
           </strong>
-        </p>
+        </motion.p>
         <ContactInfo />
 
         {/* Email & Location */}

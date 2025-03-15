@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
 
-const MotionWrapper = ({ children, delay = 0 }) => (
+const MotionWrapper = ({ children, delay = 0,className  }) => (
   <motion.div
-    initial={{ opacity: 0, y: 80,}}
+  className={className}
+    initial={{ opacity: 0, y: 50,}}
     whileInView={{ opacity: 1, y: 0 ,}}
-    transition={{ duration: 1, ease: "easeOut", delay }}
+    transition={{ duration: 0.8, delay }}
     viewport={{ once: false, amount: 0.2 }}
   >
     {children}
