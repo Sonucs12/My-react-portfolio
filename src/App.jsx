@@ -58,8 +58,7 @@ const router = createBrowserRouter([
         <SkillSection heading={heading.skill} />
         <Projects heading={heading.projects} />
         <ServiceSection></ServiceSection>
-        <ContactSection heading={heading.contact} />
-       
+        <ContactSection/>
         <Footer />
       </>
     ),

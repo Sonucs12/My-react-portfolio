@@ -5,7 +5,6 @@ import { FaMapMarkerAlt } from "react-icons/fa";
 import { MdOutlineMarkEmailRead } from "react-icons/md";
 import Lottie from "lottie-react";
 import contactAnimation from "../assets/animation/contact-animation.json";
-import { motion } from "framer-motion";
 import HeadingAnimation from "../assets/animation/headingAnimation";
 function ContactSection({ heading }) {
   return (
