@@ -5,6 +5,7 @@ import { collection, getDocs } from "firebase/firestore";
 import { motion } from "framer-motion";
 import { FaCode, FaPaintBrush, FaSearch } from "react-icons/fa";
 import { Star } from "lucide-react";
+import HeadingAnimation from "../assets/animation/headingAnimation";
 
 const SERVICES = [
   {
@@ -114,18 +115,14 @@ const ServiceSection = () => {
       id="service"
       className="bg-white dark:bg-gray-900 text-gray-800 dark:text-white p-4 md:p-8 transition-colors duration-300 mb-8"
     >
-      <motion.div
-        whileInView={{ opacity: 1, y: 0 }}
-        initial={{ opacity: 0, y: -20 }}
-        transition={{ duration: 1 }}
-        viewport={{ once: false, duration: 0.2 }}
+      <HeadingAnimation
         className="text-center mb-12"
       >
         <h2 className="text-3xl md:text-4xl font-bold">Our Services</h2>
         <p className="md:text-lg text-sm mt-2 text-gray-600 dark:text-gray-300">
           We build amazing front-end projects using modern technologies.
         </p>
-      </motion.div>
+      </HeadingAnimation>
 
       <motion.div
         whileInView={{ opacity: 1, y: 0 }}
@@ -145,10 +142,10 @@ const ServiceSection = () => {
         transition={{ duration: 0.7, delay: 0.3 }}
         viewport={{ once: false, amount: 0.2 }}
         className="mt-16 md:mt-24"
-      >
+      ><HeadingAnimation>
         <h3 className="text-2xl md:text-3xl font-semibold text-center mb-8">
           Visitors Feedback
-        </h3>
+        </h3></HeadingAnimation>
 
         {feedbackList.length > 0 ? (
           <div className="relative overflow-hidden">

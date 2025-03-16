@@ -2,7 +2,7 @@ import { FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import { motion } from "framer-motion";
 import SocialsIcons from "./SocialsIcons";
 import { Link } from "react-scroll";
-
+import { MdRocketLaunch } from "react-icons/md";
 function HeroSection() {
   const heroicons = [
     { icon: <FaGithub />, href: "https://github.com/Sonucs12" },
@@ -28,7 +28,10 @@ function HeroSection() {
           whileInView={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           viewport={{ once: false, amount: 0.2 }}
-        >
+        > <div className="flex w-[16rem] items-center justify-center backdrop-blur-md bg-blue-700/10 border border-white/20 text-gray-300 px-4 py-2 rounded-full shadow-lg space-x-2">
+        <MdRocketLaunch className="text-green-400 text-lg" />
+        <span className="text-sm md:text-md font-medium">A Frontend Web Developer</span>
+      </div>
           <h1 className="text-4xl font-bold leading-tight text-gray-900 dark:text-white md:text-5xl lg:text-6xl">
             Hi, I'm
             <span className="ml-3 bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent">

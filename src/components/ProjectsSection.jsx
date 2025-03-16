@@ -13,7 +13,9 @@ import {
 
 import ProjectContainer from "./ProjectContainer";
 import SectionHeader from "./SeactionHeader";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
+
+import HeadingAnimation from "../assets/animation/headingAnimation";
 
 const techIcons = {
   HTML: SiHtml5,
@@ -269,8 +271,8 @@ function Projects({ heading }) {
       <SectionHeader heading={heading} />
 
       <div className="flex justify-center items-center w-full px-2 sm:px-0">
-        <div className="category-cont flex flex-nowrap md:flex-wrap overflow-x-auto my-5 border-2 border-indigo-500/50 rounded-4xl max-w-[90vw] bg-gray-100 dark:bg-gray-900 gap-2 md:gap-3 p-3 md:p-4 text-sm shadow-inner dark:shadow-gray-900/20">
-          {categories.map((category) => (
+        <HeadingAnimation className="category-cont flex flex-nowrap md:flex-wrap overflow-x-auto my-5 border-2 border-indigo-500/50 rounded-4xl max-w-[90vw] bg-gray-100 dark:bg-gray-900 gap-2 md:gap-3 p-3  text-sm shadow-inner dark:shadow-gray-900/20">
+          {categories.map((category, index) => (
             <CategoryButton
               key={category}
               category={category}
@@ -278,7 +280,7 @@ function Projects({ heading }) {
               onClick={() => handleCategoryClick(category)}
             />
           ))}
-        </div>
+        </HeadingAnimation>
       </div>
 
       <div className="pb-3 mt-2 flex flex-wrap justify-center gap-5">
