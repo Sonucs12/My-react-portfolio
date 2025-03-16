@@ -1,4 +1,7 @@
+import { Helmet } from "react-helmet";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import SEO from "./components/SEO.jsx";
+
 import Header from "./components/Navbar.jsx";
 import HeroSection from "./components/HeroSection.jsx";
 import Projects from "./components/ProjectsSection.jsx";
@@ -16,26 +19,11 @@ import Footer from "./components/Footer.jsx";
 import ServiceSection from "./components/ServiceSection.jsx";
 import ResumePopup from "./components/ResumeButton.jsx";
 
-
 const heading = {
-  about: {
-    title: "About",
-    subtitle: "Know more about me",
-  },
-  projects: {
-    title: "Projects",
-    subtitle: "What I have done so far",
-  },
-  contact: {
-    title: "Contact Us",
-    subtitle: "What I have done so far",
-    subTitleColor: "text-white/80",
-    barColor: "bg-white dark:bg-purple-600",
-  },
-  skill: {
-    title: "My Skills",
-    subtitle: "What I have learned so far",
-  },
+  about: { title: "About", subtitle: "Know more about me" },
+  projects: { title: "Projects", subtitle: "What I have done so far" },
+  contact: { title: "Contact Us", subtitle: "What I have done so far", subTitleColor: "text-white/80", barColor: "bg-white dark:bg-purple-600" },
+  skill: { title: "My Skills", subtitle: "What I have learned so far" },
 };
 
 const menuItems = [
@@ -57,68 +45,28 @@ const router = createBrowserRouter([
         <AboutMe heading={heading.about} />
         <SkillSection heading={heading.skill} />
         <Projects heading={heading.projects} />
-        <ServiceSection></ServiceSection>
-        <ContactSection/>
+        <ServiceSection />
+        <ContactSection />
         <Footer />
       </>
     ),
   },
-
-  {
-    path: "/feedback",
-    element: (
-      <>
-        <ScrollToTop />
-        <FeedbackPage />
-      </>
-    ),
-  },
-  
-  {
-    path: "/about",
-    element: (
-      <>
-        <ScrollToTop />
-        <AboutPage />
-      </>
-    ),
-  },
-  {
-    path: "/experience",
-    element: (
-      <>
-        <ScrollToTop />
-        <ExperiencePage />{" "}
-      </>
-    ),
-  },
-  {
-    path: "/internship",
-    element: (
-      <>
-        <ScrollToTop /> <InternshipPage />{" "}
-      </>
-    ),
-  },
-  {
-    path: "/education",
-    element: (
-      <>
-        <ScrollToTop />
-        <EducationPage />{" "}
-      </>
-    ),
-  },
+  { path: "/feedback", element: <><ScrollToTop /><FeedbackPage /></> },
+  { path: "/about", element: <><ScrollToTop /><AboutPage /></> },
+  { path: "/experience", element: <><ScrollToTop /><ExperiencePage /></> },
+  { path: "/internship", element: <><ScrollToTop /><InternshipPage /></> },
+  { path: "/education", element: <><ScrollToTop /><EducationPage /></> },
 ]);
 
 function App() {
   return (
-    <>
+   <>
+      <SEO />
       <main className="transition-all duration-500 bg-white dark:bg-gray-900">
         <RouterProvider router={router} />
-        <ResumePopup></ResumePopup>
+        <ResumePopup />
       </main>
-    </>
+   </>
   );
 }
 
