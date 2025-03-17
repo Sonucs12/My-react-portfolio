@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import ThemeSwitcher from "./ThemeSwitcher";
 
-const Header = ({ logo, menuItems }) => {
+const Header = ({ menuItems, logoDetails }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
@@ -31,15 +31,23 @@ const Header = ({ logo, menuItems }) => {
 
   return (
     <header
-      className={`bg-gray-900 text-white top-0 w-full z-50 transition-transform duration-400 sticky ${
-        isVisible ? "translate-y-0 scale-100" : "-translate-y-full scale-98"
+      className={`bg-gray-900 text-white top-0 w-full z-50 transition-transform duration-300 sticky ${
+        isVisible ? "translate-y-0" : "-translate-y-full"
       }`}
     >
       <div className="md:px-6 px-3 py-4 flex justify-between items-center w-full">
-        <h1 className="text-2xl font-bold flex items-center">
-          <span className="text-blue-400">{logo}</span>
-        </h1>
+        <Link to={logoDetails.to}>
+        <div className="flex items-center justify-center gap-1 r">
+          <img
+            src={logoDetails.logoIcon}
+            alt="Logo"
+            className="h-8 w-8 rounded-full cursor-pointer"
+          />
 
+          <h1 className="text-2xl font-bold flex items-center">
+            <span className="text-blue-400">{logoDetails.logoName}</span>
+          </h1>
+        </div></Link>
         <nav className="hidden md:flex space-x-6">
           {menuItems.map((item, index) => (
             <Link
@@ -74,7 +82,9 @@ const Header = ({ logo, menuItems }) => {
       {/* Mobile Menu */}
       <nav
         className={`md:hidden bg-gray-800 text-center transition-all duration-500 ${
-          isOpen ? "max-h-screen opacity-100 py-4" : "max-h-0 opacity-0 overflow-hidden"
+          isOpen
+            ? "max-h-screen opacity-100 py-4"
+            : "max-h-0 opacity-0 overflow-hidden"
         }`}
       >
         {menuItems.map((item, index) => (

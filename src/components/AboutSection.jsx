@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import AboutSectionCard from "../AboutSectionContainer";
 import SeactionHeader from "./SeactionHeader";
-import MotionWrapper from "./MotionWrapper";
+import MotionWrapper from "../assets/MotionWrapper";
 
 function AboutMe({ heading }) {
   const navigate = useNavigate();

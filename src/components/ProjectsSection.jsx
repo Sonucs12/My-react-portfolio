@@ -15,7 +15,7 @@ import ProjectContainer from "./ProjectContainer";
 import SectionHeader from "./SeactionHeader";
 import { motion, AnimatePresence } from "motion/react";
 
-import HeadingAnimation from "../assets/animation/headingAnimation";
+import HeadingAnimation from "../assets/headingAnimation";
 
 const techIcons = {
   HTML: SiHtml5,
@@ -136,7 +136,7 @@ const projects = [
     projectName: "ATS Resume Maker",
     projectTitle: "Create ATS-friendly resumes with easy editing features.",
     category: "Web Tools",
-    projectImg: "/ats_resume_maker.png",
+    projectImg: "/ats_resume_maker.webp",
     codeLink: "https://github.com/Sonucs12/ATS-Resume-maker",
     viewLink: "https://sonucs12.github.io/ATS-Resume-maker/",
     technologies: [

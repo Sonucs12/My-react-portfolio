@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet";
+import { HelmetProvider } from 'react-helmet-async';
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import SEO from "./components/SEO.jsx";
 
@@ -27,6 +27,7 @@ const heading = {
 };
 
 const menuItems = [
+  
   { label: "Home", to: "home" },
   { label: "About", to: "about" },
   { label: "Skills", to: "skills" },
@@ -34,13 +35,18 @@ const menuItems = [
   { label: "Service", to: "service" },
   { label: "Contact", to: "contact" },
 ];
-
+const logoDetails = {
+  logoName: "Sonu Portfolio",
+  logoIcon: "/android-chrome-512x512.png",
+  to: "home" 
+};
 const router = createBrowserRouter([
   {
     path: "/",
     element: (
       <>
-        <Header logo="MyPortfolio" menuItems={menuItems} />
+        <Header menuItems={menuItems} logoDetails={logoDetails} />
+
         <HeroSection />
         <AboutMe heading={heading.about} />
         <SkillSection heading={heading.skill} />
@@ -60,13 +66,13 @@ const router = createBrowserRouter([
 
 function App() {
   return (
-   <>
+   <HelmetProvider>
       <SEO />
       <main className="transition-all duration-500 bg-white dark:bg-gray-900">
         <RouterProvider router={router} />
         <ResumePopup />
       </main>
-   </>
+   </HelmetProvider>
   );
 }
 

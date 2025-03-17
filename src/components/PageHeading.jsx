@@ -1,5 +1,5 @@
 import GoBackButton from "../components/GoBackButton";
-import HeadingAnimation from "../assets/animation/headingAnimation";
+import HeadingAnimation from "../assets/headingAnimation";
 function PageHeading({ PageTitle }) {
   return (
     <div className="flex justify-between">

@@ -4,18 +4,15 @@ import { IoMdMail } from "react-icons/io";
 import { FaMapMarkerAlt } from "react-icons/fa";
 import { MdOutlineMarkEmailRead } from "react-icons/md";
 import Lottie from "lottie-react";
-import contactAnimation from "../assets/animation/contact-animation.json";
-import HeadingAnimation from "../assets/animation/headingAnimation";
+import contactAnimation from "../assets/contact-animation.json";
+import HeadingAnimation from "../assets/headingAnimation";
 function ContactSection({ heading }) {
   return (
     <section
       id="contact"
       className="md:rounded-t-[40px] rounded-t-[20px] py-12  pr-4 pl-4 md:pb-0 md:pr-8 transition-all duration-500 bg-black overflow-hidden"
     >
-      <HeadingAnimation
-        
-        className=" will-change-transform md:pl-8 pl-3 text-center w-full flex items-center justify-center flex-col"
-      >
+      <HeadingAnimation className=" will-change-transform md:pl-8 pl-3 text-center w-full flex items-center justify-center flex-col">
         <p className="text-white/90 text-3xl  md:text-4xl mt-3   leading-relaxed">
           <strong className="text-yellow-300">
             Looking for a skilled web developer?
@@ -57,16 +54,13 @@ function ContactSection({ heading }) {
       </div>
 
       <div className="md:w-[100%] flex items-center justify-center flex-col gap-6 mt-12 pb-8">
-        <HeadingAnimation
-          className="text-white/90 text-lg md:text-xl font-semibold text-center"
-        >
+        <HeadingAnimation className="text-white/90 text-lg md:text-xl font-semibold text-center">
           <strong className="text-blue-300 md:text-4xl">
             Let’s Connect on Social Media!
           </strong>
         </HeadingAnimation>
         <ContactInfo />
 
-     
         <div className="space-y-2">
           <div className="flex items-center space-x-3">
             <IoMdMail className="text-white/80  dark:text-purple-600 w-6 h-6" />

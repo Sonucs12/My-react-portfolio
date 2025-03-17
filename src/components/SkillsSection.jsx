@@ -15,7 +15,7 @@ import { SiTailwindcss, SiFirebase } from "react-icons/si";
 import { PiMicrosoftWordLogoFill } from "react-icons/pi";
 import { VscVscode } from "react-icons/vsc";
 import SkillCircle from "./SkillBar";
-import HeadingAnimation from "../assets/animation/headingAnimation";
+import HeadingAnimation from "../assets/headingAnimation";
 
 const skillCategories = [
   {
@@ -120,16 +120,17 @@ const CategoryButton = memo(({ title, isSelected, onClick }) => (
         : "bg-gray-300 dark:bg-gray-700 text-gray-900 dark:text-white hover:bg-gray-200 dark:hover:bg-gray-600"
     } transition-all duration-300 px-3 py-1.5 rounded-lg md:rounded-lg text-xs md:text-sm`}
     onClick={onClick}
-    whileTap={{ scale: 0.80 }}
+    whileTap={{ scale: 0.8 }}
   >
     {title}
   </motion.button>
 ));
 
-
 const SkillDisplay = memo(({ selectedCategory }) => {
-  const selectedSkills = useMemo(() => 
-    skillCategories.find(category => category.title === selectedCategory)?.skills || [],
+  const selectedSkills = useMemo(
+    () =>
+      skillCategories.find((category) => category.title === selectedCategory)
+        ?.skills || [],
     [selectedCategory]
   );
 
@@ -156,9 +157,8 @@ function SkillSection({ heading }) {
     skillCategories[0].title
   );
 
-
-  const handleCategorySelect = useMemo(() => 
-    (categoryTitle) => () => setSelectedCategory(categoryTitle),
+  const handleCategorySelect = useMemo(
+    () => (categoryTitle) => () => setSelectedCategory(categoryTitle),
     []
   );
 

@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { db } from "../firebaseConfig";
 import { collection, addDoc } from "firebase/firestore";
 import { FaStar, FaRegStar, FaCommentDots, FaUser } from "react-icons/fa";
-import MotionWrapper from "../components/MotionWrapper";
+import MotionWrapper from "../assets/MotionWrapper";
 import { motion } from "framer-motion";
 const FeedbackPage = () => {
   const [formData, setFormData] = useState({
@@ -35,11 +35,13 @@ const FeedbackPage = () => {
     <div className="min-h-screen flex flex-col items-center justify-center bg-gray-900 text-white md:px-8 py-8 px-4 relative">
       <div className="absolute top-0 left-0 w-full h-48 bg-gradient-to-r from-blue-500 to-purple-600 rounded-b-full"></div>
       <div className="max-w-lg w-full bg-gray-800 md:px-8 py-8 px-4 rounded-lg shadow-xl relative z-10">
-      <motion.div
-        whileInView={{ opacity: 1, y: 0 }}
-        initial={{ opacity: 0, y: -20 }}
-        transition={{ duration: 1 }}
-        viewport={{ once: false, duration: 0.2 }} className="text-center mb-6">
+        <motion.div
+          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: -20 }}
+          transition={{ duration: 1 }}
+          viewport={{ once: false, duration: 0.2 }}
+          className="text-center mb-6"
+        >
           <FaCommentDots className="text-blue-400 text-4xl mx-auto" />
           <h2 className="md:text-3xl text-2xl font-bold mt-2">
             We Value Your Feedback
@@ -63,16 +65,16 @@ const FeedbackPage = () => {
             />
           </MotionWrapper>
           <MotionWrapper delay={0.6}>
-          <textarea
-            placeholder="Your Feedback"
-            className="w-full p-3 bg-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none h-24"
-            value={formData.message}
-            onChange={(e) =>
-              setFormData({ ...formData, message: e.target.value })
-            }
-            required
-          ></textarea>
-</MotionWrapper>
+            <textarea
+              placeholder="Your Feedback"
+              className="w-full p-3 bg-gray-700 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none resize-none h-24"
+              value={formData.message}
+              onChange={(e) =>
+                setFormData({ ...formData, message: e.target.value })
+              }
+              required
+            ></textarea>
+          </MotionWrapper>
           <MotionWrapper delay={0.9} className="flex flex-col items-center">
             <div className="flex justify-center gap-2 mb-2">
               {[1, 2, 3, 4, 5].map((num) => (
@@ -103,14 +105,15 @@ const FeedbackPage = () => {
               )}
             </div>
           </MotionWrapper>
-<MotionWrapper delay={1}>
-          <button
-            className="w-full bg-blue-500 p-3 rounded-lg text-white hover:bg-blue-600 transition font-semibold shadow-lg"
-            type="submit"
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? "Submitting..." : "Submit Feedback"}
-          </button></MotionWrapper>
+          <MotionWrapper delay={1}>
+            <button
+              className="w-full bg-blue-500 p-3 rounded-lg text-white hover:bg-blue-600 transition font-semibold shadow-lg"
+              type="submit"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Submitting..." : "Submit Feedback"}
+            </button>
+          </MotionWrapper>
         </form>
       </div>
     </div>

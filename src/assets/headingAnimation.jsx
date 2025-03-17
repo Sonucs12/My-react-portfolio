@@ -7,7 +7,7 @@ const HeadingAnimation = ({ children, className }) => {
       initial={{ opacity: 0, y: -30 }}
       transition={{ type: "spring", stiffness: 30, damping: 5, duration: 1 }}
       viewport={{ once: false, amount: 0.1 }}
-      className={`will-change-transform ${className}`}
+      className={className}
     >
       {children}
     </motion.div>

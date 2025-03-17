@@ -5,7 +5,7 @@ import { collection, getDocs } from "firebase/firestore";
 import { motion } from "framer-motion";
 import { FaCode, FaPaintBrush, FaSearch } from "react-icons/fa";
 import { Star } from "lucide-react";
-import HeadingAnimation from "../assets/animation/headingAnimation";
+import HeadingAnimation from "../assets/headingAnimation";
 
 const SERVICES = [
   {
@@ -48,7 +48,6 @@ const ServiceCard = memo(({ service, index }) => (
   </motion.div>
 ));
 
-
 const FeedbackCard = memo(({ feedback }) => (
   <div className="p-6 md:p-8 bg-gray-50 dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700">
     <div className="flex items-center mb-4">
@@ -83,17 +82,14 @@ const ServiceSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const feedbackRef = useRef(null);
 
- 
   const fetchFeedback = useCallback(async () => {
     const querySnapshot = await getDocs(collection(db, "feedback"));
     setFeedbackList(querySnapshot.docs.map((doc) => doc.data()));
   }, []);
 
-
   useEffect(() => {
     fetchFeedback();
   }, [fetchFeedback]);
-
 
   useEffect(() => {
     if (feedbackList.length <= 1) return;
@@ -105,7 +101,6 @@ const ServiceSection = () => {
     return () => clearInterval(interval);
   }, [feedbackList.length]);
 
- 
   const handleDotClick = useCallback((index) => {
     setCurrentIndex(index);
   }, []);
@@ -115,9 +110,7 @@ const ServiceSection = () => {
       id="service"
       className="bg-white dark:bg-gray-900 text-gray-800 dark:text-white p-4 md:p-8 transition-colors duration-300 mb-8"
     >
-      <HeadingAnimation
-        className="text-center mb-12"
-      >
+      <HeadingAnimation className="text-center mb-12">
         <h2 className="text-3xl md:text-4xl font-bold">Our Services</h2>
         <p className="md:text-lg text-sm mt-2 text-gray-600 dark:text-gray-300">
           We build amazing front-end projects using modern technologies.
@@ -142,10 +135,12 @@ const ServiceSection = () => {
         transition={{ duration: 0.7, delay: 0.3 }}
         viewport={{ once: false, amount: 0.2 }}
         className="mt-16 md:mt-24"
-      ><HeadingAnimation>
-        <h3 className="text-2xl md:text-3xl font-semibold text-center mb-8">
-          Visitors Feedback
-        </h3></HeadingAnimation>
+      >
+        <HeadingAnimation>
+          <h3 className="text-2xl md:text-3xl font-semibold text-center mb-8">
+            Visitors Feedback
+          </h3>
+        </HeadingAnimation>
 
         {feedbackList.length > 0 ? (
           <div className="relative overflow-hidden">
