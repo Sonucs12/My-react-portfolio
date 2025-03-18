@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { FaDesktop, FaSun, FaMoon } from "react-icons/fa";
 
 const ThemeSwitcher = () => {
@@ -23,27 +24,33 @@ const ThemeSwitcher = () => {
     }
   }, [theme]);
 
+  const toggleTheme = () => {
+    setTheme((prevTheme) =>
+      prevTheme === "system" ? "light" : prevTheme === "light" ? "dark" : "system"
+    );
+  };
+
+  const Icon = theme === "system" ? FaDesktop : theme === "light" ? FaSun : FaMoon;
+
   return (
-    <div className="flex dark:bg-gray-800  p-1 transition-all duration-500 rounded-full text-gray-950 bg-gray-300 dark:text-white border dark:border-gray-500">
-      <button
-        onClick={() => setTheme("system")}
-        className={`cursor-pointer p-2 rounded-full md:text-sm text-xs ${theme === "system" ? "bg-white dark:bg-gray-700" : ""}`}
+    <motion.button
+      onClick={toggleTheme}
+      whileTap={{ scale: 0.9 }}
+      
+      transition={{ type: "spring", stiffness: 300, damping: 15 }}
+      className="flex items-center justify-center p-1.5 rounded-full text-gray-950 dark:text-white 
+                 bg-gray-300 dark:bg-gray-800 dark:border-gray-500 border-2 transition-all duration-400 cursor-pointer"
+    >
+      <motion.div
+        key={theme} 
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 10 }}
+        transition={{ type: "spring", stiffness: 200, damping: 10 }}
       >
-        <FaDesktop className="dark:text-white md:text-sm text-xs" />
-      </button>
-      <button
-        onClick={() => setTheme("light")}
-        className={`cursor-pointer p-2 rounded-full ${theme === "light" ? "bg-gray-50" : " "}`}
-      >
-        <FaSun className="dark:text-white md:text-sm text-xs" />
-      </button>
-      <button
-        onClick={() => setTheme("dark")}
-        className={`cursor-pointer p-2 rounded-full ${theme === "dark" ? "bg-gray-700" : ""}`}
-      >
-        <FaMoon className="dark:text-white text-sm" />
-      </button>
-    </div>
+        <Icon className="w-4 h-4" />
+      </motion.div>
+    </motion.button>
   );
 };
 

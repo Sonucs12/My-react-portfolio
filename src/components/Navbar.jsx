@@ -31,23 +31,23 @@ const Header = ({ menuItems, logoDetails }) => {
 
   return (
     <header
-      className={`bg-gray-900 text-white top-0 w-full z-50 transition-transform duration-300 sticky ${
-        isVisible ? "translate-y-0" : "-translate-y-full"
-      }`}
+      className={` rounded-4xl backdrop-blur-md bg-white/30 dark:bg-gray-900/30 border border-white/20 font-medium dark:border-gray-800/50 
+              drop-shadow-md dark:text-white text-gray-900 top-5  z-50 transition-opacity duration-300 sticky w-[80%] mx-auto flex justify-center items-center flex-col 
+              ${isVisible ? "opacity-100" : "opacity-0"}`}
     >
-      <div className="md:px-6 px-3 py-4 flex justify-between items-center w-full">
-        <Link to={logoDetails.to}>
-        <div className="inline-flex items-center space-x-2 whitespace-nowrap">
+      <div className="md:px-6 px-3 py-3 flex items-center flex-row justify-between w-full">
+        <Link
+          to={logoDetails.to}
+          className="inline-flex items-center space-x-2 whitespace-nowrap"
+        >
           <img
             src={logoDetails.logoIcon}
             alt="Logo"
             className="h-8 w-8 rounded-full cursor-pointer"
           />
 
-          <h1 className="text-2xl text-blue-400">
-            {logoDetails.logoName}
-          </h1>
-        </div></Link>
+          <h1 className="text-1xl text-blue-400">{logoDetails.logoName}</h1>
+        </Link>
         <nav className="hidden md:flex space-x-6">
           {menuItems.map((item, index) => (
             <Link
@@ -81,7 +81,7 @@ const Header = ({ menuItems, logoDetails }) => {
 
       {/* Mobile Menu */}
       <nav
-        className={`md:hidden bg-gray-800 text-center transition-all duration-500 ${
+        className={`md:hidden text-center transition-all duration-500 z-80 ${
           isOpen
             ? "max-h-screen opacity-100 py-4"
             : "max-h-0 opacity-0 overflow-hidden"
