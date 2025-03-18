@@ -37,15 +37,15 @@ const Header = ({ menuItems, logoDetails }) => {
     >
       <div className="md:px-6 px-3 py-4 flex justify-between items-center w-full">
         <Link to={logoDetails.to}>
-        <div className="flex items-center justify-center gap-1 r">
+        <div className="inline-flex items-center space-x-2 whitespace-nowrap">
           <img
             src={logoDetails.logoIcon}
             alt="Logo"
             className="h-8 w-8 rounded-full cursor-pointer"
           />
 
-          <h1 className="text-2xl font-bold flex items-center">
-            <span className="text-blue-400">{logoDetails.logoName}</span>
+          <h1 className="text-2xl text-blue-400">
+            {logoDetails.logoName}
           </h1>
         </div></Link>
         <nav className="hidden md:flex space-x-6">

@@ -8,7 +8,6 @@ const SEO = ({
 }) => {
   return (
     <Helmet>
-      {/* Primary Meta Tags */}
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content="Frontend Developer, React, JavaScript, Tailwind CSS, Web Developer, Portfolio, Hiring" />
