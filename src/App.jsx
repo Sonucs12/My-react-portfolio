@@ -36,7 +36,7 @@ const menuItems = [
   { label: "Contact", to: "contact" },
 ];
 const logoDetails = {
-  logoName: "Sonu Portfolio",
+  logoName: "Sonu",
   logoIcon: "/android-chrome-512x512.png",
   to: "home" 
 };

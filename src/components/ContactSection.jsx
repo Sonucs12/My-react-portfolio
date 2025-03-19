@@ -24,7 +24,7 @@ function ContactSection({ heading }) {
         </p>
       </HeadingAnimation>
 
-      <div className="relative mt-12 flex flex-col md:flex-row items-center justify-center gap-y-10">
+      <div className="relative mt-12 flex flex-col items-center justify-center gap-y-10">
         <div className="flex justify-center w-full h-full md:w-1/2">
           <Lottie
             animationData={contactAnimation}

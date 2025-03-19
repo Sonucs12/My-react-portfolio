@@ -31,14 +31,16 @@ const Header = ({ menuItems, logoDetails }) => {
 
   return (
     <header
-      className={` rounded-4xl backdrop-blur-md bg-white/30 dark:bg-gray-900/30 border border-white/20 font-medium dark:border-gray-800/50 
-              drop-shadow-md dark:text-white text-gray-900 top-5  z-50 transition-opacity duration-300 sticky w-[80%] mx-auto flex justify-center items-center flex-col 
-              ${isVisible ? "opacity-100" : "opacity-0"}`}
-    >
-      <div className="md:px-6 px-3 py-3 flex items-center flex-row justify-between w-full">
+  className={`rounded-4xl  border-1 border-black 
+  font-medium dark:border-gray-100/50 dark:text-white text-gray-900 fixed top-5 left-1/2 transform -translate-x-1/2 
+  transition-opacity duration-300 w-[85%] flex justify-center items-center flex-col  overflow-hidden md:p-2 bg-white/10 dark:bg-black/50 backdrop-blur-lg  before:absolute before:inset-0 before:-z-10 before:blur-3xl before:bg-blue-500/20 shadow-2xl shadow-blue-500/50 z-80 
+  ${isVisible ? "opacity-100" : "opacity-0"}`}
+>
+
+      <div className="md:px-6 px-3 py-3 flex items-center flex-row justify-between w-full backdrop-filter: none">
         <Link
           to={logoDetails.to}
-          className="inline-flex items-center space-x-2 whitespace-nowrap"
+          className="inline-flex items-center space-x-2 whitespace-nowrap backdrop-filter: none"
         >
           <img
             src={logoDetails.logoIcon}
@@ -95,7 +97,7 @@ const Header = ({ menuItems, logoDetails }) => {
             offset={-80}
             duration={500}
             onClick={() => setIsOpen(false)}
-            className="block py-2 text-white hover:text-blue-400 transition duration-300 cursor-pointer"
+            className="block py-2 hover:text-blue-400 transition duration-300 cursor-pointer z-50"
           >
             {item.label}
           </Link>

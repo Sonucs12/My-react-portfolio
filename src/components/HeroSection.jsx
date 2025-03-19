@@ -17,7 +17,7 @@ function HeroSection() {
   ];
 
   return (
-    <section id="home" className="relative h-screen overflow-hidden">
+    <section id="home" className="relative overflow-hidden">
       <div
         className="bg-gradient-to-r from-green-100 via-yellow-100 to-blue-900 dark:bg-gradient-to-r dark:from-gray-900 dark:via-black 
          dark:to-blue-900 flex h-full w-full items-center pl-5 md:pr-0 pr-5"
@@ -26,7 +26,7 @@ function HeroSection() {
           className="z-10 flex-1 space-y-6 md:space-y-8"
           initial={{ scale: 0.9, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.3, ease: "easeOut",delay:0.4, }}
           viewport={{ once: false, amount: 0.2 }}
         > <div className="flex w-[16rem] items-center justify-center backdrop-blur-md bg-blue-700/10 border border-white/20 dark:text-gray-300 text-gray-800 px-4 py-2 rounded-full shadow-lg space-x-2">
         <MdRocketLaunch className="dark:text-green-400 text-green-600  text-lg" />
@@ -70,7 +70,7 @@ function HeroSection() {
           className="mt-30 relative hidden h-full w-1/2 overflow-hidden rounded-tl-[200px] md:block bg-amber-500 dark:bg-gray-900 border-t-3 border-l-3 dark:border-indigo-700 border-white/70"
           initial={{ scale: 0.9, y: 50, opacity: 0 }}
           whileInView={{ scale: 1, y: 0, opacity: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.3, ease: "easeOut",delay:0.4 }}
           viewport={{ once: false, amount: 0.2 }}
         >
           <img
